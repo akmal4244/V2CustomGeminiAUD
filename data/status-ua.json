@@ -34,7 +34,7 @@
       {"ua": "UNISZA", "pa": "Diterima", "pasukan": null, "gem": null, "perolehan": true, "status": "A", "tindakan": "Sediakan analisis penuh dan slaid"}
     ]},
     {"kod": "SP", "nama": "Seksyen Penyelarasan", "zon": "Tengah dan Selatan", "ua": [
-      {"ua": "UiTM", "pa": "Diterima", "pasukan": ["SP - Semakan Gem V7 (Dis 2026)", "UiTM V7"], "gem": "UiTM", "perolehan": false, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"},
+      {"ua": "UiTM", "pa": "Diterima", "pasukan": ["SP - Semakan Gem V7 (Dis 2026)", "UiTM V7"], "gem": "UiTM", "perolehan": false, "status": "A", "tindakan": "Sahkan dek V7 (Dis 2026) dan maklumkan untuk JKA"},
       {"ua": "UNIMAS", "pa": "Diterima", "pasukan": ["SP - UNIMAS", "UNIMAS"], "gem": "UNIMAS", "perolehan": true, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"},
       {"ua": "UNIMAP", "pa": "Diterima", "pasukan": ["SP - UNIMAP", "UniMAP"], "gem": "UNIMAP", "perolehan": true, "status": "S", "tindakan": "Sedia dibentangkan"},
       {"ua": "UPNM", "pa": "Diterima", "pasukan": ["SP - UPNM", "UPNM"], "gem": "UPNM", "perolehan": true, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"}
@@ -42,6 +42,6 @@
   ],
   "log": [
     {"tarikh": "3 Disember 2026", "perkara": "Laman status diwujudkan. Kedudukan awal: 2 Selesai, 5 Slaid dikemukakan, 8 Draf analisis, 5 Belum bermula."},
-    {"tarikh": "4 Disember 2026", "perkara": "SP: analisis UiTM, UNIMAS, UNIMAP dan UPNM disemak semula ikut laporan sumber dan Gem V7 (241, 104, 125 dan 44 penemuan). Dek V7 dan rumusan Canva disimpan dalam folder SP - Semakan Gem V7 (Dis 2026). UiTM dinaikkan daripada Draf analisis kepada Slaid dikemukakan."}
+    {"tarikh": "4 Disember 2026", "perkara": "SP: analisis UiTM, UNIMAS, UNIMAP dan UPNM disemak semula ikut laporan sumber dan Gem V7 (241, 104, 125 dan 44 penemuan). Dek V7 dan rumusan Canva disimpan dalam folder SP - Semakan Gem V7 (Dis 2026). Status kekal sehingga dek disahkan dan dimaklumkan."}
   ]
 }
