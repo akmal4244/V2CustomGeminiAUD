@@ -1,6 +1,6 @@
-# V2CustomGeminiAUD — Latihan Gem V6 Kod Tajuk
+# V2CustomGeminiAUD — Latihan Gem V7
 
-Laman latihan Custom Gemini untuk Analisis Laporan Audit, dikemas kini menggunakan lima fail terkini Gem V6 Kod Tajuk. HTML/CSS/JavaScript statik; reka bentuk, susunan dan aliran 11 slaid mengikuti [laman asal CustomGeminiAUD](https://akmal4244.github.io/CustomGeminiAUD/#1).
+Laman latihan Custom Gemini untuk Analisis Laporan Audit, dikemas kini kepada Gem V7 (arahan tunggal, aliran berperingkat dengan CHECKPOINT/TERUSKAN dan Semakan QA dikira semula). HTML/CSS/JavaScript statik; reka bentuk, susunan dan aliran 11 slaid mengikuti [laman asal CustomGeminiAUD](https://akmal4244.github.io/CustomGeminiAUD/#1).
 
 **Laman:** https://akmal4244.github.io/V2CustomGeminiAUD/#1
 
@@ -8,13 +8,13 @@ Laluan GitHub Pages peka huruf besar/kecil: gunakan `V2CustomGeminiAUD` dengan V
 
 ## Mulakan analisis
 
-1. Buka [Gem analisis audit](https://gemini.google.com/gem/1V-Tcts6MVW--dL2D6SRqQ4YIxiX-flui?usp=sharing) melalui butang utama.
+1. Buka [Gem analisis audit V7](https://gemini.google.com/gem/1gVfBexcoz7m6RuwtzZM26kSmME-b7gld?usp=sharing) melalui butang utama.
 2. Muat naik dokumen audit sesi semasa yang dibenarkan organisasi.
-3. Salin Prompt Penuh V6 pada slaid 5. Teksnya sama dengan fail prompt sumber.
-4. Semak enam bahagian, ID, kategori, bukti dan kelengkapan risiko terhadap sumber asal.
+3. Salin Prompt Penuh V7 pada slaid 5 (sama dengan `downloads/Prompt_Penuh_V7.txt`). Pada setiap CHECKPOINT V7, taip TERUSKAN sehingga keluar "ANALISIS V7 LENGKAP".
+4. Semak enam bahagian, Lampiran A–C (Lampiran B semua LULUS), ID, kategori, bukti dan kelengkapan risiko terhadap sumber asal.
 5. Pindahkan analisis yang disemak ke templat slaid dan jana rumusan visual sokongan dalam sembang Gemini baharu.
 
-Akses Gem tertakluk pada akaun dan kebenaran perkongsian. Laman tidak memuat naik laporan pengguna. Semua contoh latihan ialah sintetik.
+Gem V7 dimiliki akaun nurakmal@mohe.gov.my dan dikongsi kepada organisasi MyGovUC (log masuk dengan akaun @mohe.gov.my). Akses Gem tertakluk pada akaun dan kebenaran perkongsian. Laman tidak memuat naik laporan pengguna. Semua contoh latihan ialah sintetik.
 
 ## Aliran slaid asal, kandungan V6
 

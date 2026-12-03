@@ -1,0 +1,5 @@
+Sila jana analisis penuh Gem V7 berdasarkan dokumen pengauditan yang saya muat naik dalam sesi ini sahaja.
+
+Ikut aliran berperingkat V7 dalam respons pendek (saya akan menaip TERUSKAN pada setiap CHECKPOINT): Peringkat 1 (Bahagian 1, Lampiran A, Bahagian 2A) → Peringkat 2 (Bahagian 3 mengikut kelompok) → Peringkat 3 (Bahagian 4 dan 5) → Peringkat 4 (Bahagian 2B, 2C, 6, Lampiran B Semakan QA, Lampiran C Batasan). Gunakan tajuk bahagian dan lajur jadual tepat seperti arahan Gem.
+
+Jangan ringkaskan, gabungkan atau gugurkan penemuan untuk memendekkan jawapan. Jika ruang tidak cukup, berhenti di sempadan baris jadual dan paparkan CHECKPOINT V7 supaya saya boleh menaip TERUSKAN.

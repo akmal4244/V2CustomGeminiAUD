@@ -8,16 +8,15 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-GEM_URL = "https://gemini.google.com/gem/1V-Tcts6MVW--dL2D6SRqQ4YIxiX-flui?usp=sharing"
+GEM_URL = "https://gemini.google.com/gem/1gVfBexcoz7m6RuwtzZM26kSmME-b7gld?usp=sharing"
 CATEGORIES = [
     "Tadbir Urus", "Tiada Mandat", "Kesilapan / Isu Teknikal", "Kecuaian",
     "Pembaziran", "Pemborosan", "Penyelewengan / Ketirisan",
 ]
 DOWNLOADS = [
-    "Markah_Risiko_4x4.pdf", "Panduan_Format_Analisis_Audit_V6_Kod_Tajuk.txt",
+    "Arahan_Gem_V7.txt", "Markah_Risiko_4x4.pdf",
     "Panduan_7_Kategori_Isu_Audit_V6.txt", "Instruction_Gem_Penganalisis_Audit_V6_Kod_Tajuk.txt",
-    "Prompt_Kali_Pertama_Analisis_V6_Kod_Tajuk.txt", "Templat_Fokus_Pengurusan_V6.md",
-    "Contoh_Latihan_Sintetik_V6.md",
+    "Templat_Fokus_Pengurusan_V6.md", "Contoh_Latihan_Sintetik_V6.md",
 ]
 
 
@@ -60,11 +59,11 @@ assert "13soyVBmExhzZiL88kbKawhKt1rzceJrF" not in html, "Legacy Gem URL"
 assert "/gems/edit/" not in html, "Owner editor URL must not be advertised"
 assert "/gems/view" not in html and "gemini.google.com/u/" not in html, "Use participant share link"
 assert "10xOZ5ybA6Eqc0A9xzykmgTHPl_rq9sBK" not in html, "Obsolete shared V4.4.1 Gem"
-assert p.urls.count(GEM_URL) == 3, "All three reference-layout Gem links must use the official V6 share URL"
+assert p.urls.count(GEM_URL) == 3, "All three reference-layout Gem links must use the official V7 share URL"
 assert re.search(r'<pre\b[^>]*id="gem-link"[^>]*>' + re.escape(GEM_URL) + r'</pre>', html), "Copied Gem URL differs"
 slide_one = re.search(r'<section\b[^>]*data-slide="1".*?</section>', html, re.S).group()
 assert 'class="hero-grid"' in slide_one and 'class="gemini-badge gemini-link"' in slide_one
-assert "Buka Custom Gemini V6" in text
+assert "Buka Custom Gemini V7" in text
 assert not re.search(r'<details\b[^>]*id="gem-downloads"[^>]*\bopen\b', html), "Optional downloads must start collapsed"
 for obsolete in ("Bina Gem sendiri", "bina Gem,", "Gem baharu / New Gem", "Buka pengurus Gems"):
     assert obsolete not in text, f"Obsolete participant setup step: {obsolete}"
@@ -105,16 +104,18 @@ for source in manifest["files"]:
     assert hashlib.sha256((ROOT / source["path"]).read_bytes()).hexdigest() == source["sha256"], f"Source artifact changed: {source['path']}"
 
 prompt = re.search(r'<pre id="prompt-full"[^>]*>(.*?)</pre>', html, re.S).group(1)
-assert unescape(prompt).strip() == (ROOT / "downloads/Prompt_Kali_Pertama_Analisis_V6_Kod_Tajuk.txt").read_text(encoding="utf-8").strip(), "Copied prompt differs from V6 source"
+assert unescape(prompt).strip() == (ROOT / "downloads/Prompt_Penuh_V7.txt").read_text(encoding="utf-8").strip(), "Copied prompt differs from V7 source"
+assert "downloads/Prompt_Penuh_V7.txt" in p.urls
+arahan = (ROOT / "downloads/Arahan_Gem_V7.txt").read_text(encoding="utf-8")
 assert re.findall(r'<dt>(.*?)</dt>', html) == [f"K{i} — {name}" for i, name in enumerate(CATEGORIES, 1)], "Wrong category order"
 structure = re.search(r'<ol[^>]*id="report-structure".*?</ol>', html, re.S).group()
-assert structure.count("<li>") == 6, "V6 has six report sections"
-assert "N_sah + N_belum = N" in text
+assert structure.count("<li>") == 6, "V7 keeps six report sections (+ Lampiran A–C)"
+assert "N_sah + N_belum = N" in arahan
 assert 'id="title-code-guide"' in html
-assert "PU[n]-[KOD TAJUK]-[NN]" in unescape(prompt)
-assert "Bahagian 2A" in unescape(prompt)
+assert "PU[n]-[KOD]-[NN]" in arahan and "Bahagian 2A" in arahan
+assert "TERUSKAN" in unescape(prompt) and "CHECKPOINT" in arahan
 assert not re.search(r"PU-\d+-\d+", text), "Obsolete numeric-only title IDs"
-assert "STATUS PENILAIAN RISIKO KESELURUHAN: SEPARA — BELUM LENGKAP" in text
+assert "STATUS PENILAIAN RISIKO KESELURUHAN: SEPARA — BELUM LENGKAP" in arahan
 for obsolete in (r"[vV]4\.4\.1", r"\b[Hh]ibrid\b", r"[Mm]aksimum tiga", r"Bahagian 7", r"K1\s*[—–-]\s*Tiada Mandat", r"K2\s*[—–-]\s*Tadbir Urus"):
     assert not re.search(obsolete, text), f"Outdated V4 rule: {obsolete}"
 
@@ -126,7 +127,7 @@ assert "Tanya Custom Gemini untuk memecahkan maklumat" in sections[7]
 assert sections[7].count('class="prompt-box"') == 10 and '<details' not in sections[7], "Keep all ten bonus examples visible"
 template_url = "https://docs.google.com/presentation/d/1qAY56GkkvYxQsKS5fhZaSlzfs1uqvOBn/edit?usp=sharing&ouid=105726279532383248637&rtpof=true&sd=true"
 assert template_url in p.urls and "Templat asal ialah rujukan susun atur" in sections[9]
-assert "K1–K7 V6, Kod Tajuk" in sections[9]
+assert "K1–K7 V7, Kod Tajuk" in sections[9]
 assert "Buat rumusan visual menggunakan Gemini Image" in sections[10]
 assert "sembang Gemini baharu" in sections[7] and "sembang Gemini baharu" in sections[10]
 assert "sedia dimasukkan ke templat slaid" in sections[1]
@@ -157,8 +158,8 @@ for name in DOWNLOADS:
 assert "manifest-v6.json" in workflow
 
 print(f"PASS: 11 slides; {len(p.ids)} unique IDs; {len(p.copy_targets)} clipboard controls")
-print("PASS: V6 category order, six report sections, risk bands and seven downloads")
+print("PASS: V7 category order, six report sections + Lampiran A–C, risk bands and downloads")
 print("PASS: original 11-slide journey, template link, visible bonus prompts and valid V6 image JSON")
 print("PASS: official Gem share URL and optional reference downloads")
-print("PASS: original source hashes, exact V6 clipboard prompt and allowlisted Pages artifact")
+print("PASS: original source hashes, exact V7 clipboard prompt and allowlisted Pages artifact")
 print("PASS: latest Kod Tajuk source revision and meaningful finding IDs")
