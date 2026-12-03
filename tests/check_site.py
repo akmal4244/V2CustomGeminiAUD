@@ -45,7 +45,7 @@ class Site(HTMLParser):
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 p = Site()
 p.feed(html)
-assert p.slides == [str(n) for n in range(1, 13)], p.slides
+assert p.slides == [str(n) for n in range(1, 14)], p.slides
 assert not [k for k, v in Counter(p.ids).items() if v > 1], "Duplicate HTML IDs"
 assert set(p.copy_targets) <= set(p.ids), "Missing clipboard target"
 assert "prompt-full" in p.copy_targets
@@ -159,7 +159,7 @@ assert "manifest-v6.json" in workflow
 
 print(f"PASS: {len(p.slides)} slides; {len(p.ids)} unique IDs; {len(p.copy_targets)} clipboard controls")
 print("PASS: V7 category order, six report sections + Lampiran A–C, risk bands and downloads")
-print("PASS: original 11-slide journey + status slide, template link, visible bonus prompts and valid V6 image JSON")
+print("PASS: original 11-slide journey + status and update-mechanism slides, template link, visible bonus prompts and valid V6 image JSON")
 print("PASS: official Gem share URL and optional reference downloads")
 print("PASS: original source hashes, exact V7 clipboard prompt and allowlisted Pages artifact")
 print("PASS: latest Kod Tajuk source revision and meaningful finding IDs")

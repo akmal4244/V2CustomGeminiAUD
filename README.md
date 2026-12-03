@@ -89,6 +89,17 @@ Workflow `.github/workflows/pages.yml` menjalankan semakan kemudian menerbitkan 
 
 Jangan terbitkan laporan audit sebenar, maklumat akses, token atau kata laluan. Arahan/knowledge ialah rujukan kaedah, bukan sumber dapatan. Hasil Gem ialah draf bantuan AI untuk semakan juruaudit.
 
+## Kemas kini status analisis UA (slaid 12)
+
+Data status disimpan dalam `data/status-ua.json` (kedudukan, status setiap UA dan log). Slaid 12 dijana semula daripada data ini:
+
+```sh
+python tools/jana_status.py
+python tests/check_site.py
+```
+
+Jangan sunting kandungan antara penanda `STATUS-UA:MULA` dan `STATUS-UA:TAMAT` dalam `index.html` secara manual. Mekanisme pelaporan oleh pasukan seksyen diterangkan dalam slaid 13; Penyelaras menjalankan `/kemas-kini-status-ua` dalam Claude Code. Fail `data/` dan `tools/` tidak diterbitkan ke GitHub Pages.
+
 ## Kredit
 
 Sistem Dibangunkan Sepenuhnya Oleh Akmal Marvis ©2026. Reka bentuk dan aset dikekalkan daripada laman asal CustomGeminiAUD.

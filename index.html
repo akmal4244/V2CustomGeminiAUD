@@ -6,2122 +6,408 @@
   <title>Custom Gemini V7 untuk Analisis Laporan Audit</title>
   <meta name="description" content="Panduan latihan Custom Gemini V7: 7 kategori, analisis audit, semakan juruaudit, templat slaid dan rumusan visual.">
   <link rel="icon" href="assets/jata-negara.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <style>
     :root {
-      color-scheme: light;
-      --page: #ffffff;
-      --bg: #eef7ff;
-      --bg-2: #dff1ff;
-      --panel: rgba(255, 255, 255, 0.86);
-      --panel-strong: rgba(255, 255, 255, 0.96);
-      --line: rgba(15, 76, 129, 0.14);
-      --line-strong: rgba(14, 165, 233, 0.42);
-      --text: #0b1726;
-      --muted: #475569;
-      --soft: #7890a8;
-      --cyan: #0ea5e9;
-      --blue: #2563eb;
-      --gold: #c88719;
-      --green: #0f9f6e;
-      --danger: #dc2626;
-      --shadow: 0 30px 80px rgba(15, 23, 42, 0.13);
-      --radius: 8px;
-      --max-slide: 1180px;
-      --topbar-h: 72px;
-      --controls-h: 72px;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --brand: #0b3a6e;
+      --accent: #1f5fad;
+      --accent-soft: #eaf1fa;
+      --ink: #14213d;
+      --text: #2b3445;
+      --muted: #5a6577;
+      --muted-2: #8a94a3;
+      --line: #dde3ea;
+      --line-strong: #c6cfda;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --ok: #2f6b4f;  --ok-bg: #e8f2ec;
+      --info: #1f5fad; --info-bg: #e8f0fa;
+      --warn: #8a5a08; --warn-bg: #fbf1de;
+      --idle: #5b6676; --idle-bg: #eef1f5;
+      --radius: 12px;
+      --topbar: 64px;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html,
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
     body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      background:
-        linear-gradient(120deg, rgba(14, 165, 233, 0.12), transparent 32%),
-        linear-gradient(315deg, rgba(200, 135, 25, 0.09), transparent 28%),
-        linear-gradient(180deg, var(--page) 0%, #f6fbff 54%, var(--bg) 100%);
-      color: var(--text);
-      overflow: hidden;
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font-family: var(--font); font-size: 16px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
+    button, input, select, textarea, pre, code, kbd { font-family: var(--font); }
+    img { max-width: 100%; }
+    a { color: var(--accent); }
+    b, strong { font-weight: 600; color: var(--ink); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    :focus-visible { outline: 3px solid rgba(31, 95, 173, .35); outline-offset: 2px; }
 
-    body::before {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      content: "";
-      background-image:
-        linear-gradient(rgba(37, 99, 235, 0.065) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(14, 165, 233, 0.055) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.92), transparent 86%);
-      animation: gridDrift 18s linear infinite;
-    }
-
-    body::after {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      content: "";
-      background:
-        linear-gradient(135deg, transparent 0 58%, rgba(14, 165, 233, 0.1) 58.2% 58.7%, transparent 58.9%),
-        linear-gradient(135deg, transparent 0 70%, rgba(200, 135, 25, 0.12) 70.1% 70.45%, transparent 70.8%);
-      opacity: 0.9;
-    }
-
-    @keyframes gridDrift {
-      from { background-position: 0 0, 0 0; }
-      to { background-position: 44px 44px, 44px 44px; }
-    }
-
-    a {
-      color: inherit;
-    }
-
-    button {
-      font: inherit;
-    }
-
-    .app {
-      position: relative;
-      z-index: 1;
-      height: 100svh;
-      overflow: hidden;
-      display: grid;
-      grid-template-rows: var(--topbar-h) minmax(0, 1fr) var(--controls-h);
-    }
-
-    .progress-track {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 20;
-      width: 100%;
-      height: 5px;
-      background: rgba(15, 76, 129, 0.1);
-      overflow: hidden;
-    }
-
-    .progress-bar {
-      position: relative;
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, var(--cyan), var(--gold));
-      box-shadow: 0 0 28px rgba(14, 165, 233, 0.24);
-      transition: width 220ms ease;
-    }
-
-    .progress-bar::after {
-      position: absolute;
-      inset: 0;
-      content: "";
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
-      transform: translateX(-100%);
-      animation: progressSheen 2.6s ease-in-out infinite;
-    }
-
-    @keyframes progressSheen {
-      0%, 35% { transform: translateX(-100%); }
-      65%, 100% { transform: translateX(120%); }
-    }
-
+    /* ---------- Rangka ---------- */
+    .progress-track { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 70; background: transparent; }
+    .progress-bar { width: 0; height: 100%; background: var(--accent); transition: width .25s ease; }
+    .app { display: grid; grid-template-columns: 280px minmax(0, 1fr); grid-template-rows: var(--topbar) minmax(0, 1fr); min-height: 100vh; }
     .deck-topbar {
-      height: var(--topbar-h);
-      min-height: 0;
-      display: grid;
-      grid-template-columns: minmax(360px, 0.95fr) minmax(240px, 1.35fr) minmax(160px, 0.7fr);
-      align-items: center;
-      gap: 16px;
-      padding: 18px clamp(18px, 4vw, 52px) 10px;
-      border-bottom: 1px solid rgba(15, 76, 129, 0.08);
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(18px);
+      grid-column: 1 / -1; position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; gap: 16px; height: var(--topbar); padding: 0 24px;
+      background: var(--surface); border-bottom: 1px solid var(--line);
     }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      color: #174569;
-      font-size: 0.82rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0;
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .brand-mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; }
+    .brand-logo { width: 38px; height: 38px; object-fit: contain; }
+    .brand-text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .brand-name { font-size: 15px; font-weight: 700; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+    .counter { font-size: 14px; font-weight: 600; color: var(--muted); padding: 0 6px; white-space: nowrap; }
+    .icon-btn, .fullscreen-btn, .menu-btn {
+      display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0;
+      border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer;
     }
+    .icon-btn:hover, .fullscreen-btn:hover, .menu-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .fullscreen-btn svg, .menu-btn svg { width: 20px; height: 20px; }
+    .fullscreen-btn .icon-compress { display: none; }
+    .fullscreen-btn.is-fullscreen .icon-expand { display: none; }
+    .fullscreen-btn.is-fullscreen .icon-compress { display: block; }
+    .fullscreen-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .menu-btn { display: none; }
 
-    .brand-name {
-      white-space: nowrap;
+    .sidenav {
+      grid-column: 1; position: sticky; top: var(--topbar); height: calc(100vh - var(--topbar)); overflow-y: auto;
+      padding: 16px 12px 28px; background: var(--surface); border-right: 1px solid var(--line);
     }
-
-    .brand-mark {
-      width: 38px;
-      height: 38px;
-      display: inline-grid;
-      place-items: center;
-      flex: 0 0 auto;
-      padding: 4px;
-      border: 1px solid rgba(200, 135, 25, 0.22);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    .brand-logo {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: contain;
-      filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.12));
-    }
-
-    .slide-dots {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-width: 0;
-    }
-
+    .nav-group-title { margin: 18px 10px 6px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted-2); }
+    .nav-group-title:first-child { margin-top: 4px; }
     .slide-dot {
-      width: 26px;
-      height: 26px;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid rgba(15, 76, 129, 0.13);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.72);
-      color: #64748b;
-      font-size: 0.74rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
-      transition: transform 160ms ease, color 160ms ease, border-color 160ms ease, background 160ms ease;
-    }
-
-    .slide-dot:hover,
-    .slide-dot:focus-visible {
-      border-color: rgba(14, 165, 233, 0.55);
-      color: var(--blue);
-      outline: none;
-      transform: translateY(-1px);
-    }
-
-    .slide-dot.is-active {
-      border-color: transparent;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #ffffff;
-      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.2);
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 12px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      white-space: nowrap;
-    }
-
-    .fullscreen-btn {
-      width: 40px;
-      height: 40px;
-      display: inline-grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.9);
-      color: #174569;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
-      transition: transform 160ms ease, color 160ms ease, border-color 160ms ease, background 160ms ease;
-    }
-
-    .fullscreen-btn:hover,
-    .fullscreen-btn:focus-visible {
-      border-color: rgba(14, 165, 233, 0.45);
-      background: #ffffff;
-      color: var(--blue);
-      outline: none;
-      transform: translateY(-1px);
-    }
-
-    .fullscreen-btn svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
-
-    .fullscreen-btn .icon-compress {
-      display: none;
-    }
-
-    .fullscreen-btn.is-fullscreen .icon-expand {
-      display: none;
-    }
-
-    .fullscreen-btn.is-fullscreen .icon-compress {
-      display: block;
-    }
-
-    .fullscreen-btn:disabled {
-      cursor: not-allowed;
-      opacity: 0.45;
-      transform: none;
-    }
-
-    .counter {
-      min-width: 60px;
-      padding: 8px 10px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      text-align: center;
-      font-weight: 800;
-      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.07);
-    }
-
-    .deck {
-      position: relative;
-      height: calc(100svh - var(--topbar-h) - var(--controls-h));
-      min-height: 0;
-      display: grid;
-      align-items: center;
-      justify-items: center;
-      padding: clamp(8px, 1.6vh, 14px) clamp(18px, 4vw, 52px);
-      overflow: hidden;
-    }
-
-    .slide {
-      width: min(var(--max-slide), 100%);
-      height: 100%;
-      min-height: 0;
-      display: none;
-      grid-template-columns: minmax(0, 1fr);
-      align-content: center;
-      gap: clamp(12px, 2.4vh, 28px);
-      opacity: 0;
-      overflow: hidden;
-      transform: translateY(14px) scale(0.99);
-    }
-
-    .slide.is-active {
-      display: grid;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      animation: slideIn 420ms cubic-bezier(0.19, 1, 0.22, 1) both;
-    }
-
-    @keyframes slideIn {
-      from {
-        opacity: 0;
-        transform: translateY(16px) scale(0.99);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .hero-grid,
-    .two-col {
-      min-height: 0;
-      max-height: 100%;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
-      gap: clamp(20px, 4vw, 48px);
-      align-items: center;
-      overflow: hidden;
-    }
-
-    .hero-grid > *,
-    .two-col > * {
-      min-width: 0;
-    }
-
-    .slide-title {
-      max-width: 100%;
-      margin: 0;
-      color: var(--text);
-      font-size: clamp(2rem, 5.1vw, 4.85rem);
-      line-height: 0.98;
-      letter-spacing: 0;
-      font-weight: 900;
-      text-wrap: balance;
-      overflow-wrap: break-word;
-      word-break: normal;
-      text-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
-    }
-
-    .slide-title.small {
-      font-size: clamp(1.9rem, 4.2vw, 4.25rem);
-    }
-
-    #slide-1-title {
-      font-size: clamp(2rem, 4vw, 3.85rem);
-      line-height: 1.04;
-    }
-
-    #slide-1-title .title-line {
-      display: block;
-      white-space: normal;
-    }
-
-    #slide-1-title .title-line.is-compact {
-      font-size: 0.66em;
-    }
-
-    .slide-title.one-line-title {
-      max-width: 100%;
-      font-size: clamp(2rem, 2.7vw, 3rem);
-      line-height: 1.08;
-      white-space: normal;
-      text-wrap: balance;
-    }
-
-    #slide-7-title {
-      font-size: clamp(1.8rem, 2.25vw, 2.55rem);
-    }
-
-    #slide-10-title {
-      font-size: clamp(1.42rem, 2.12vw, 2.2rem);
-    }
-
-    .subtitle {
-      max-width: 760px;
-      margin: 18px 0 0;
-      color: var(--muted);
-      font-size: clamp(1.02rem, 1.8vw, 1.28rem);
-      line-height: 1.55;
-      text-wrap: pretty;
-    }
-
-    .eyeline {
-      margin: 0 0 14px;
-      color: var(--gold);
-      font-size: 0.86rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0;
-    }
-
-    .pill-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 26px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 34px;
-      padding: 8px 12px;
-      border: 1px solid rgba(93, 226, 255, 0.3);
-      border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff, #eef8ff);
-      color: #0f4c81;
-      font-size: 0.88rem;
-      font-weight: 800;
-      white-space: nowrap;
-      box-shadow: 0 9px 24px rgba(14, 165, 233, 0.1);
-    }
-
-    .hero-support {
-      display: flex;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-top: 22px;
-    }
-
-    .hero-support .pill-row {
-      margin-top: 0;
-      flex: 1 1 auto;
-    }
-
-    .hero-topic-row {
-      width: 100%;
-      max-width: 100%;
-      flex: 0 0 100%;
-      flex-wrap: nowrap;
-      min-width: 0;
-      gap: 7px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: none;
-    }
-
-    .hero-topic-row::-webkit-scrollbar {
-      display: none;
-    }
-
-    .hero-topic-row .pill {
-      min-height: 30px;
-      padding: 6px 9px;
-      font-size: clamp(0.7rem, 0.72vw, 0.78rem);
-      flex: 0 0 auto;
-    }
-
-    .panel {
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(145deg, var(--panel-strong), rgba(240, 249, 255, 0.9));
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(18px);
-    }
-
-    .panel.pad {
-      padding: clamp(20px, 3.4vw, 34px);
-    }
-
-    .signal-card {
-      position: relative;
-      min-height: 420px;
-      overflow: hidden;
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(231, 246, 255, 0.86)),
-        linear-gradient(120deg, transparent 0 58%, rgba(14, 165, 233, 0.18) 58% 59%, transparent 59%);
-    }
-
-    .signal-card.is-portrait {
-      background:
-        radial-gradient(circle at 70% 18%, rgba(93, 226, 255, 0.26), transparent 32%),
-        radial-gradient(circle at 22% 72%, rgba(200, 135, 25, 0.14), transparent 34%),
-        linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(230, 247, 255, 0.9));
-    }
-
-    .signal-card::before {
-      position: absolute;
-      inset: 18px;
-      content: "";
-      border: 1px solid rgba(14, 165, 233, 0.18);
-      border-radius: 8px;
-      background:
-        linear-gradient(120deg, transparent 0 46%, rgba(14, 165, 233, 0.14) 46% 54%, transparent 54%),
-        linear-gradient(90deg, rgba(200, 135, 25, 0.1), transparent 34%);
-    }
-
-    .signal-card.is-portrait::before {
-      inset: 16px;
-      border-color: rgba(14, 165, 233, 0.2);
-      background:
-        linear-gradient(120deg, transparent 0 46%, rgba(93, 226, 255, 0.18) 46% 52%, transparent 52%),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.64), transparent 58%);
-      animation: portraitPanelGlow 6s ease-in-out infinite;
-    }
-
-    .signal-card.is-portrait::after {
-      position: absolute;
-      inset: auto 42px 26px 42px;
-      height: 72px;
-      content: "";
-      border-radius: 999px;
-      background: radial-gradient(ellipse, rgba(14, 165, 233, 0.18), transparent 68%);
-      filter: blur(8px);
-      animation: portraitShadow 4.8s ease-in-out infinite;
-    }
-
-    .signal-content {
-      position: relative;
-      z-index: 1;
-      height: 100%;
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      align-content: stretch;
-      gap: 16px;
-      padding: clamp(20px, 3vw, 34px);
-    }
-
-    .gemini-badge {
-      position: relative;
-      z-index: 3;
-      width: fit-content;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border: 1px solid rgba(14, 165, 233, 0.2);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.82);
-      color: #123b64;
-      font-size: 0.86rem;
-      font-weight: 900;
-      text-decoration: none;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
-      animation: geminiFloat 5.5s ease-in-out infinite;
-    }
-
-    .gemini-link {
-      cursor: pointer;
-      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-    }
-
-    .gemini-link:hover,
-    .gemini-link:focus-visible {
-      border-color: rgba(14, 165, 233, 0.72);
-      transform: translateY(-1px);
-      outline: none;
-      box-shadow: 0 16px 34px rgba(14, 165, 233, 0.16);
-    }
-
-    .gemini-tools {
-      position: relative;
-      z-index: 4;
-      width: auto;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      flex: 0 0 auto;
-    }
-
-    .gemini-tools .gemini-badge,
-    .gemini-tools .qr-trigger {
-      min-height: 38px;
-      border-color: rgba(14, 165, 233, 0.24);
-      background: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.09);
-      backdrop-filter: blur(12px);
-    }
-
-    .gemini-tools .gemini-badge {
-      width: 38px;
-      min-width: 38px;
-      justify-content: center;
-      padding: 5px;
-    }
-
-    .gemini-tools .gemini-badge span,
-    .gemini-tools .qr-trigger span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
-
-    .gemini-mark {
-      width: 21px;
-      height: 21px;
-      flex: 0 0 auto;
-      filter: drop-shadow(0 4px 8px rgba(14, 165, 233, 0.22));
-      animation: geminiTwinkle 2.8s ease-in-out infinite;
-    }
-
-    .qr-trigger {
-      position: relative;
-      z-index: 4;
-      width: 38px;
-      min-height: 38px;
-      display: grid;
-      place-items: center;
-      gap: 2px;
-      padding: 5px;
-      border: 1px solid rgba(14, 165, 233, 0.26);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.94);
-      color: #174569;
-      cursor: pointer;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
-      backdrop-filter: blur(12px);
-      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
-    }
-
-    .qr-trigger:hover,
-    .qr-trigger:focus-visible {
-      border-color: rgba(14, 165, 233, 0.72);
-      transform: translateY(-1px);
-      outline: none;
-      box-shadow: 0 16px 34px rgba(14, 165, 233, 0.16);
-    }
-
-    .qr-trigger img {
-      width: 22px;
-      height: 22px;
-      display: block;
-      border-radius: 3px;
-      object-fit: contain;
-      background: #ffffff;
-      image-rendering: pixelated;
-    }
-
-    .qr-trigger span {
-      color: #174569;
-      font-size: 0.6rem;
-      line-height: 1;
-      font-weight: 900;
-      text-align: center;
-    }
-
-    .portrait-stage {
-      position: relative;
-      min-height: 0;
-      display: grid;
-      place-items: end center;
-      overflow: hidden;
-      border: 1px solid rgba(14, 165, 233, 0.18);
-      border-radius: 8px;
-      background:
-        radial-gradient(circle at 50% 28%, rgba(93, 226, 255, 0.16), transparent 33%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(240, 249, 255, 0.72));
-    }
-
-    .portrait-stage::before {
-      position: absolute;
-      width: min(72%, 290px);
-      aspect-ratio: 1;
-      content: "";
-      border-radius: 999px;
-      background:
-        conic-gradient(from 20deg, rgba(66, 133, 244, 0.08), rgba(93, 226, 255, 0.32), rgba(200, 135, 25, 0.14), rgba(66, 133, 244, 0.08));
-      filter: blur(2px);
-      animation: orbitSpin 11s linear infinite;
-    }
-
-    .portrait-orbit {
-      position: absolute;
-      width: min(74%, 310px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(14, 165, 233, 0.22);
-      border-radius: 999px;
-      transform: rotate(-10deg);
-      animation: orbitTilt 6s ease-in-out infinite;
-    }
-
-    .portrait-photo {
-      position: relative;
-      z-index: 2;
-      width: min(76%, 300px);
-      max-height: 100%;
-      align-self: end;
-      object-fit: contain;
-      filter: drop-shadow(0 22px 30px rgba(15, 23, 42, 0.18));
-      animation: portraitFloat 5.6s ease-in-out infinite;
-    }
-
-    .portrait-footer {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      max-width: min(100%, 600px);
-      justify-self: center;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 10px;
-      box-sizing: border-box;
-    }
-
-    .portrait-nameplate {
-      position: relative;
-      z-index: 3;
-      width: min(92%, 340px);
-      justify-self: center;
-      padding: 10px 12px;
-      border: 1px solid rgba(200, 135, 25, 0.24);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.86);
-      color: #174569;
-      text-align: center;
-      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
-      min-width: 0;
-      box-sizing: border-box;
-    }
-
-    .portrait-footer .portrait-nameplate {
-      width: 100%;
-      justify-self: stretch;
-    }
-
-    .portrait-nameplate strong,
-    .portrait-nameplate span {
-      display: block;
-    }
-
-    .portrait-nameplate strong {
-      font-size: clamp(1.04rem, 1.45vw, 1.28rem);
-      line-height: 1.2;
-      font-weight: 900;
-      text-wrap: balance;
-      overflow-wrap: anywhere;
-    }
-
-    .portrait-nameplate span {
-      margin-top: 2px;
-      color: var(--muted);
-      font-size: 0.8rem;
-      line-height: 1.2;
-      font-weight: 800;
-    }
-
-    .portrait-nameplate .nameplate-unit {
-      color: #174569;
-      font-size: 0.74rem;
-      line-height: 1.18;
-      font-weight: 850;
-    }
-
-    .qr-dialog {
-      width: min(440px, calc(100vw - 32px));
-      padding: 0;
-      border: 0;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--text);
-    }
-
-    .qr-dialog::backdrop {
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(8px);
-    }
-
-    .qr-dialog-panel {
-      padding: clamp(18px, 4vw, 28px);
-      border: 1px solid rgba(93, 226, 255, 0.34);
-      border-radius: 12px;
-      background:
-        linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(236, 249, 255, 0.96));
-      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.28);
-      text-align: center;
-    }
-
-    .qr-dialog-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 16px;
-      text-align: left;
-    }
-
-    .qr-dialog-title {
-      margin: 0;
-      color: #123b64;
-      font-size: clamp(1.08rem, 2.4vw, 1.35rem);
-      line-height: 1.2;
-      font-weight: 900;
-    }
-
-    .qr-close {
-      min-height: 36px;
-      padding: 8px 12px;
-      border: 1px solid rgba(14, 165, 233, 0.24);
-      border-radius: 8px;
-      background: #ffffff;
-      color: #174569;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    .qr-dialog img {
-      width: min(300px, 74vw);
-      aspect-ratio: 1;
-      display: block;
-      margin: 0 auto;
-      border: 10px solid #ffffff;
-      border-radius: 8px;
-      object-fit: contain;
-      image-rendering: pixelated;
-      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.14);
-    }
-
-    .qr-dialog-note {
-      max-width: 320px;
-      margin: 14px auto 0;
-      color: var(--muted);
-      font-size: 0.94rem;
-      line-height: 1.45;
-      font-weight: 750;
-    }
-
-    .mini-map {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      align-self: start;
-    }
-
-    .mini-map span {
-      min-height: 78px;
-      border: 1px solid rgba(93, 226, 255, 0.2);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.7);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
-    }
-
-    .mini-map span:nth-child(2),
-    .mini-map span:nth-child(5),
-    .mini-map span:nth-child(9) {
-      background: rgba(14, 165, 233, 0.13);
-      border-color: rgba(14, 165, 233, 0.32);
-    }
-
-    .stat-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .portrait-stats {
-      position: relative;
-      z-index: 3;
-    }
-
-    .portrait-stats .stat {
-      min-height: 76px;
-    }
-
-    .stat {
-      min-height: 84px;
-      padding: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.78);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
-    }
-
-    .stat strong {
-      display: block;
-      color: var(--text);
-      font-size: 1.4rem;
-      line-height: 1;
-      font-weight: 900;
-    }
-
-    .stat span {
-      display: block;
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: 0.76rem;
-      line-height: 1.3;
-    }
-
-    @keyframes geminiFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -6px, 0); }
-    }
-
-    @keyframes geminiTwinkle {
-      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.95; }
-      50% { transform: scale(1.12) rotate(8deg); opacity: 1; }
-    }
-
-    @keyframes orbitSpin {
-      to { transform: rotate(360deg); }
-    }
-
-    @keyframes orbitTilt {
-      0%, 100% { transform: rotate(-10deg) scale(1); opacity: 0.72; }
-      50% { transform: rotate(8deg) scale(1.04); opacity: 1; }
-    }
-
-    @keyframes portraitFloat {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -7px, 0); }
-    }
-
-    @keyframes portraitPanelGlow {
-      0%, 100% { opacity: 0.78; transform: translateX(0); }
-      50% { opacity: 1; transform: translateX(8px); }
-    }
-
-    @keyframes portraitShadow {
-      0%, 100% { opacity: 0.72; transform: scaleX(1); }
-      50% { opacity: 0.94; transform: scaleX(0.88); }
-    }
-
-    .content-card {
-      max-width: 980px;
-      max-height: 100%;
-      margin-inline: auto;
-      overflow-x: hidden;
-      overflow-y: auto;
-      scrollbar-width: thin;
-    }
-
-    .content-card.objective-slide {
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-
-    .objective-slide .subtitle {
-      margin-top: 16px;
-      font-size: clamp(1.02rem, 1.55vw, 1.24rem);
-      line-height: 1.42;
-    }
-
-    .objective-slide .number-list {
-      gap: 9px;
-      margin-top: 20px;
-    }
-
-    .objective-slide .number-list li {
-      grid-template-columns: 32px minmax(0, 1fr);
-      gap: 10px;
-      font-size: clamp(0.9rem, 1.18vw, 1.02rem);
-      line-height: 1.36;
-    }
-
-    .objective-slide .number-list li::before {
-      width: 32px;
-      height: 32px;
-    }
-
-    .content-card.template-slide {
-      overflow-x: hidden;
-      overflow-y: auto;
-    }
-
-    .template-slide .list {
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .template-slide .list li {
-      font-size: clamp(0.94rem, 1.3vw, 1.04rem);
-      line-height: 1.38;
-    }
-
-    .template-slide .actions {
-      margin-top: 18px;
-    }
-
-    .template-slide .callout {
-      margin-top: 18px;
-      padding: 14px 18px;
-    }
-
-    .content-card.prompt-slide {
-      width: min(980px, 100%);
-      height: 100%;
-      display: grid;
-      grid-template-rows: auto auto auto minmax(0, 1fr) auto;
-      overflow: hidden;
-    }
-
-    .lead {
-      max-width: 100%;
-      margin: 0;
-      color: var(--text);
-      font-size: clamp(1.12rem, 2vw, 1.42rem);
-      line-height: 1.55;
-      font-weight: 650;
-      overflow-wrap: break-word;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .list {
-      display: grid;
-      gap: 12px;
-      margin: 24px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .list li {
-      display: grid;
-      grid-template-columns: 28px minmax(0, 1fr);
-      gap: 12px;
-      align-items: start;
-      color: var(--muted);
-      font-size: clamp(0.98rem, 1.45vw, 1.12rem);
-      line-height: 1.5;
-    }
-
-    .list li::before {
-      width: 28px;
-      height: 28px;
-      display: inline-grid;
-      place-items: center;
-      content: "";
-      border: 1px solid rgba(93, 226, 255, 0.34);
-      border-radius: 8px;
-      background:
-        linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(200, 135, 25, 0.12));
-      box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.72);
-    }
-
-    .number-list {
-      counter-reset: steps;
-      display: grid;
-      gap: 12px;
-      margin: 24px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .number-list li {
-      counter-increment: steps;
-      display: grid;
-      grid-template-columns: 34px minmax(0, 1fr);
-      gap: 12px;
-      align-items: start;
-      color: var(--muted);
-      font-size: clamp(0.98rem, 1.45vw, 1.12rem);
-      line-height: 1.5;
-    }
-
-    .number-list li::before {
-      display: inline-grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      content: counter(steps);
-      border: 1px solid rgba(247, 200, 115, 0.45);
-      border-radius: 8px;
-      background: rgba(247, 200, 115, 0.12);
-      color: var(--gold);
-      font-weight: 900;
-    }
-
-    .prompt-box {
-      min-width: 0;
-      margin-top: 22px;
-      overflow: hidden;
-      border: 1px solid rgba(93, 226, 255, 0.24);
-      border-radius: 8px;
-      background: #ffffff;
-      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.1);
-    }
-
-    .prompt-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(93, 226, 255, 0.16);
-      background: linear-gradient(180deg, #ffffff, #f3f8fc);
-      color: #174569;
-      font-size: 0.82rem;
-      font-weight: 800;
-    }
-
-    .prompt-top span {
-      min-width: 0;
-    }
-
-    pre {
-      max-height: min(36svh, 340px);
-      margin: 0;
-      padding: 18px;
-      overflow: auto;
-      color: #1e293b;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-      font-size: clamp(0.82rem, 1.18vw, 0.96rem);
-      line-height: 1.6;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      background:
-        linear-gradient(90deg, rgba(14, 165, 233, 0.05), transparent 18%),
-        #fbfdff;
-    }
-
-    #gem-link {
-      max-height: none;
-      overflow: visible;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .prompt-slide .prompt-box {
-      min-height: 0;
-      display: grid;
-      grid-template-rows: auto minmax(0, 1fr);
-    }
-
-    .prompt-slide pre {
-      max-height: none;
-      min-height: 0;
-    }
-
-    .prompt-slide .callout {
-      margin-top: 16px;
-      padding-block: 14px;
-    }
-
-    .bonus-prompt-stack {
-      display: grid;
-      gap: 12px;
-      margin-top: 18px;
-    }
-
-    .bonus-prompt-stack .prompt-box {
-      margin-top: 0;
-    }
-
-    .bonus-prompt-stack pre {
-      max-height: none;
-      padding-block: 14px;
-      overflow: visible;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .model-requirement {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      max-width: 560px;
-      margin-top: 18px;
-      padding: 14px 16px;
-      border: 1px solid rgba(247, 200, 115, 0.42);
-      border-left: 4px solid var(--gold);
-      border-radius: 8px;
-      background:
-        linear-gradient(135deg, rgba(255, 247, 232, 0.96), rgba(255, 255, 255, 0.92));
-      color: #7a4a00;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
-    }
-
-    .model-requirement strong {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      min-height: 26px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      background: #d18a00;
-      color: #ffffff;
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-
-    .model-requirement span {
-      color: #5d3a00;
-      font-size: clamp(0.92rem, 1.2vw, 1rem);
-      font-weight: 760;
-      line-height: 1.45;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 42px;
-      padding: 10px 14px;
-      border: 1px solid rgba(93, 226, 255, 0.36);
-      border-radius: 8px;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 850;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-    }
-
-    .btn:hover,
-    .btn:focus-visible {
-      border-color: rgba(93, 226, 255, 0.72);
-      background: #f0f9ff;
-      transform: translateY(-1px);
-      outline: none;
-    }
-
-    .btn.primary {
-      border-color: transparent;
-      background: linear-gradient(135deg, var(--blue), var(--cyan));
-      color: #ffffff;
-      box-shadow: 0 16px 36px rgba(37, 99, 235, 0.22);
-    }
-
-    .btn.gold {
-      border-color: rgba(247, 200, 115, 0.5);
-      background: #fff7e8;
-      color: #8a5a08;
-    }
-
-    .icon {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 auto;
-      stroke: currentColor;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
-
-    .flow {
-      display: grid;
-      grid-template-columns: repeat(7, minmax(92px, 1fr));
-      gap: 10px;
-      margin-top: 26px;
-    }
-
-    .flow-step {
-      position: relative;
-      min-height: 116px;
-      display: grid;
-      align-content: center;
-      gap: 10px;
-      padding: 14px;
-      border: 1px solid rgba(93, 226, 255, 0.2);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.84);
-      color: var(--text);
-      text-align: center;
-      font-weight: 850;
-      line-height: 1.2;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
-    }
-
-    .flow-step span {
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0;
-    }
-
-    .flow-step:not(:last-child)::after {
-      position: absolute;
-      top: 50%;
-      right: -15px;
-      z-index: 2;
-      width: 20px;
-      height: 20px;
-      content: "";
-      border-top: 2px solid rgba(14, 165, 233, 0.68);
-      border-right: 2px solid rgba(14, 165, 233, 0.68);
-      transform: translateY(-50%) rotate(45deg);
-    }
-
-    .callout {
-      margin-top: 24px;
-      padding: 18px;
-      border-left: 4px solid var(--gold);
-      border-radius: 8px;
-      background: #fff7e8;
-      color: #7a4a00;
-      line-height: 1.55;
-      font-weight: 750;
-    }
-
-    .check-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 26px;
-    }
-
-    .check-card {
-      min-height: 148px;
-      padding: 18px;
-      border: 1px solid rgba(93, 226, 255, 0.22);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
-    }
-
-    .check-card strong {
-      display: block;
-      color: #174569;
-      font-size: clamp(1rem, 1.5vw, 1.18rem);
-      line-height: 1.25;
-      font-weight: 900;
-    }
-
-    .check-card span {
-      display: block;
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: clamp(0.92rem, 1.25vw, 1.02rem);
-      line-height: 1.48;
-    }
-
-    .mini-table {
-      display: grid;
-      gap: 10px;
-      margin-top: 26px;
-    }
-
-    .mini-row {
-      display: grid;
-      grid-template-columns: minmax(120px, 0.48fr) minmax(0, 1fr) minmax(0, 1fr);
-      gap: 0;
-      overflow: hidden;
-      border: 1px solid rgba(93, 226, 255, 0.2);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.86);
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
-    }
-
-    .mini-row span {
-      min-width: 0;
-      padding: 13px 14px;
-      color: var(--muted);
-      font-size: clamp(0.86rem, 1.2vw, 0.98rem);
-      line-height: 1.42;
-    }
-
-    .mini-row span + span {
-      border-left: 1px solid rgba(15, 76, 129, 0.08);
-    }
-
-    .mini-row span:first-child {
-      color: #174569;
-      font-weight: 900;
-    }
-
-    .mini-row.is-head {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(200, 135, 25, 0.1));
-    }
-
-    .mini-row.is-head span {
-      color: var(--text);
-      font-weight: 900;
-    }
+      display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 7px 10px;
+      border: 0; border-radius: 8px; background: none; color: var(--text);
+      font-size: 14.5px; line-height: 1.35; text-align: left; cursor: pointer;
+    }
+    .slide-dot .num {
+      flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid var(--line-strong); font-size: 12px; font-weight: 600; color: var(--muted);
+    }
+    .slide-dot:hover { background: var(--bg); }
+    .slide-dot.is-active { background: var(--accent-soft); color: var(--brand); font-weight: 600; }
+    .slide-dot.is-active .num { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .nav-backdrop { display: none; }
+
+    .main-col { grid-column: 2; display: flex; flex-direction: column; min-width: 0; }
+    .deck { flex: 1; padding: 36px 40px 32px; }
+    .slide { display: none; width: 100%; max-width: 1120px; margin: 0 auto; }
+    .slide.is-active { display: block; animation: muncul .2s ease; }
+    @keyframes muncul { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
     .deck-controls {
-      height: var(--controls-h);
-      min-height: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 8px clamp(18px, 4vw, 52px);
-      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.82));
+      position: sticky; bottom: 0; z-index: 40; padding: 12px 40px;
+      background: rgba(244, 246, 249, .96); border-top: 1px solid var(--line);
     }
-
-    .control-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .control-group { display: flex; justify-content: space-between; gap: 12px; max-width: 1120px; margin: 0 auto; }
     .nav-btn {
-      min-width: 112px;
-      min-height: 42px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      font-size: 0.92rem;
-      font-weight: 850;
-      cursor: pointer;
+      display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0; max-width: 48%;
+      min-height: 52px; padding: 7px 16px; border: 1px solid var(--line-strong); border-radius: 10px;
+      background: var(--surface); color: var(--ink); text-align: left; cursor: pointer;
+    }
+    .nav-btn#nextBtn { align-items: flex-end; text-align: right; margin-left: auto; }
+    .nav-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .nav-btn:disabled { visibility: hidden; }
+    .nav-dir { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .nav-target { max-width: 100%; font-size: 15px; font-weight: 600; color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* ---------- Komponen kandungan ---------- */
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .pad { padding: 36px 40px; }
+    .eyeline { margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+    .slide-title { margin: 0; font-size: 32px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+    .subtitle, .lead { margin: 12px 0 0; max-width: 76ch; font-size: 17.5px; line-height: 1.65; color: var(--muted); }
+    .block-title { margin: 28px 0 12px; font-size: 18px; line-height: 1.35; font-weight: 700; color: var(--ink); }
+    .small-note { margin: 10px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+    .number-list { list-style: none; counter-reset: n; display: grid; gap: 10px; margin: 24px 0 0; padding: 0; }
+    .number-list > li {
+      counter-increment: n; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; align-items: start;
+      padding: 13px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+    }
+    .number-list > li::before {
+      content: counter(n); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+      background: var(--brand); color: #fff; font-size: 14px; font-weight: 600; line-height: 1;
+    }
+    .list { list-style: none; display: grid; gap: 10px; margin: 22px 0 0; padding: 0; }
+    .list > li { position: relative; padding-left: 28px; }
+    .list > li::before {
+      content: ""; position: absolute; left: 2px; top: .45em; width: 14px; height: 14px; border-radius: 4px;
+      background: var(--accent-soft); border: 2px solid var(--accent);
+    }
+    .callout {
+      margin-top: 22px; padding: 14px 18px; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0;
+      background: var(--accent-soft); color: var(--ink); line-height: 1.6;
     }
 
-    .nav-btn:hover,
-    .nav-btn:focus-visible {
-      border-color: rgba(93, 226, 255, 0.6);
-      background: #eef8ff;
-      outline: none;
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
-
-    .toast {
-      position: fixed;
-      right: clamp(18px, 4vw, 52px);
-      top: calc(var(--topbar-h) + 8px);
-      z-index: 80;
-      max-width: min(340px, calc(100vw - 36px));
-      padding: 12px 14px;
-      border: 1px solid rgba(130, 242, 189, 0.42);
-      border-radius: 8px;
-      background: rgba(235, 255, 246, 0.96);
-      color: #075b3f;
-      font-size: 0.9rem;
-      font-weight: 800;
-      box-shadow: var(--shadow);
-      opacity: 0;
-      transform: translateY(-12px);
-      pointer-events: none;
-      transition: opacity 160ms ease, transform 160ms ease;
-    }
-
-    .toast.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @media (max-width: 980px) {
-      :root {
-        --topbar-h: 72px;
-        --controls-h: 72px;
-      }
-
-      .deck-topbar {
-        grid-template-columns: auto minmax(0, 1fr) auto;
-      }
-
-      .slide-dots {
-        justify-content: flex-start;
-        overflow-x: auto;
-        padding-block: 4px;
-        scrollbar-width: none;
-      }
-
-      .slide-dots::-webkit-scrollbar {
-        display: none;
-      }
-
-      .deck {
-        align-items: start;
-        padding-block: 10px;
-      }
-
-      .slide {
-        align-content: start;
-      }
-
-      .hero-grid,
-      .two-col {
-        grid-template-columns: 1fr;
-        align-content: start;
-        gap: 14px;
-      }
-
-      .signal-card {
-        min-height: 0;
-        height: clamp(190px, 31vh, 260px);
-      }
-
-      .signal-card.is-portrait {
-        height: clamp(230px, 36vh, 300px);
-      }
-
-      .signal-content {
-        gap: 9px;
-        padding: 14px;
-      }
-
-      .signal-card.is-portrait .signal-content {
-        grid-template-rows: minmax(0, 1fr) auto;
-      }
-
-      .gemini-badge {
-        padding: 7px 9px;
-        gap: 7px;
-        font-size: 0.76rem;
-      }
-
-      .gemini-tools .gemini-badge {
-        width: 38px;
-        min-width: 38px;
-        min-height: 38px;
-      }
-
-      .qr-trigger {
-        width: 38px;
-        min-height: 38px;
-        padding: 4px;
-      }
-
-      .gemini-tools .qr-trigger {
-        width: 38px;
-        min-height: 38px;
-      }
-
-      .qr-trigger img {
-        width: 22px;
-        height: 22px;
-      }
-
-      .gemini-mark {
-        width: 20px;
-        height: 20px;
-      }
-
-      .hero-support {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-        margin-top: 14px;
-      }
-
-      .portrait-photo {
-        width: min(58%, 190px);
-      }
-
-      .portrait-nameplate {
-        width: min(94%, 300px);
-        padding: 8px 10px;
-      }
-
-      .portrait-nameplate strong {
-        font-size: 0.96rem;
-      }
-
-      .portrait-nameplate span {
-        font-size: 0.72rem;
-      }
-
-      .portrait-nameplate .nameplate-unit {
-        font-size: 0.68rem;
-      }
-
-      .portrait-stats {
-        display: none;
-      }
-
-      .flow {
-        grid-template-columns: 1fr;
-        max-height: min(46svh, 420px);
-        overflow: auto;
-        padding-right: 4px;
-      }
-
-      .flow-step {
-        min-height: 78px;
-        text-align: left;
-      }
-
-      .flow-step:not(:last-child)::after {
-        top: auto;
-        right: auto;
-        left: 28px;
-        bottom: -14px;
-        transform: rotate(135deg);
-      }
-
-      .check-grid {
-        grid-template-columns: 1fr;
-        max-height: min(48svh, 440px);
-        overflow: auto;
-        padding-right: 4px;
-      }
-
-      .check-card {
-        min-height: 0;
-      }
-
-      .mini-table {
-        max-height: min(48svh, 440px);
-        overflow: auto;
-        padding-right: 4px;
-      }
-
-      .mini-row {
-        grid-template-columns: 1fr;
-      }
-
-      .mini-row span + span {
-        border-top: 1px solid rgba(15, 76, 129, 0.08);
-        border-left: 0;
-      }
-    }
-
-    @media (max-width: 640px) {
-      :root {
-        --topbar-h: 64px;
-        --controls-h: 64px;
-      }
-
-      html,
-      body {
-        height: 100%;
-        min-height: 100%;
-        overflow-x: hidden;
-        overflow-y: hidden;
-      }
-
-      .app {
-        min-height: 0;
-        height: 100svh;
-        display: grid;
-        grid-template-rows: var(--topbar-h) minmax(0, 1fr) var(--controls-h);
-        overflow: hidden;
-      }
-
-      .deck-topbar,
-      .deck-controls {
-        padding-inline: 14px;
-      }
-
-      .deck {
-        padding-inline: 14px;
-        height: calc(100svh - var(--topbar-h) - var(--controls-h));
-        min-height: 0;
-        overflow: hidden;
-      }
-
-      .deck-topbar {
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 7px;
-      }
-
-      .brand {
-        gap: 0;
-      }
-
-      .brand-mark {
-        width: 32px;
-        height: 32px;
-        padding: 3px;
-      }
-
-      .brand-name {
-        display: none;
-      }
-
-      .slide-dots {
-        justify-content: flex-start;
-        gap: 5px;
-        width: calc((22px * 5) + (5px * 4));
-        max-width: calc((22px * 5) + (5px * 4));
-        overflow-x: auto;
-        overscroll-behavior-inline: contain;
-        scroll-padding-inline: 0;
-        scroll-snap-type: x proximity;
-        padding-block: 4px;
-        justify-self: center;
-      }
-
-      .slide-dot {
-        width: 22px;
-        height: 22px;
-        flex: 0 0 22px;
-        padding: 0;
-        font-size: 0.64rem;
-        line-height: 1;
-        text-align: center;
-        font-variant-numeric: tabular-nums;
-        scroll-snap-align: center;
-      }
-
-      .counter {
-        min-width: 56px;
-        padding: 7px 8px;
-        font-size: 0.84rem;
-      }
-
-      .fullscreen-btn {
-        width: 36px;
-        height: 36px;
-      }
-
-      .slide-title {
-        font-size: clamp(1.75rem, 10.5vw, 2.62rem);
-        line-height: 1.02;
-      }
-
-      #slide-1-title {
-        font-size: clamp(1.64rem, 8.2vw, 2.1rem);
-        line-height: 1.03;
-      }
-
-      #slide-1-title .title-line {
-        white-space: normal;
-      }
-
-      #slide-1-title .title-line.is-compact {
-        font-size: 0.66em;
-      }
-
-      .slide-title.small {
-        font-size: clamp(1.48rem, 8.8vw, 2.35rem);
-        line-height: 1.02;
-      }
-
-      .slide-title.one-line-title {
-        font-size: clamp(1.42rem, 5.7vw, 2rem);
-        line-height: 1.08;
-        white-space: normal;
-        text-wrap: balance;
-      }
-
-      #slide-7-title {
-        font-size: clamp(1.42rem, 5.7vw, 2rem);
-      }
-
-      .subtitle {
-        margin-top: 12px;
-        font-size: 0.92rem;
-        line-height: 1.42;
-      }
-
-      .hero-grid,
-      .two-col {
-        height: 100%;
-        max-height: 100%;
-        overflow: auto;
-        padding-right: 0;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .hero-support {
-        flex-direction: row;
-        align-items: flex-end;
-        gap: 10px;
-        margin-top: 12px;
-      }
-
-      .hero-support .pill-row {
-        flex: 1 1 auto;
-      }
-
-      .hero-topic-row {
-        flex: 1 1 100%;
-        flex-wrap: wrap;
-        overflow-x: visible;
-        padding-bottom: 0;
-      }
-
-      .pill-row {
-        gap: 8px;
-        margin-top: 16px;
-      }
-
-      .pill {
-        min-height: 30px;
-        padding: 6px 10px;
-        font-size: 0.78rem;
-        white-space: normal;
-        overflow-wrap: anywhere;
-      }
-
-      .panel.pad {
-        padding: 16px;
-      }
-
-      .signal-card.is-portrait {
-        height: auto;
-        min-height: 0;
-      }
-
-      .signal-content {
-        padding: 12px;
-        height: auto;
-        grid-template-rows: auto auto;
-        gap: 10px;
-      }
-
-      .portrait-stage {
-        min-height: clamp(280px, 42svh, 360px);
-        place-items: center;
-      }
-
-      .portrait-footer {
-        width: 100%;
-        grid-template-columns: 1fr;
-        justify-items: center;
-        gap: 8px;
-      }
-
-      .portrait-footer .gemini-tools {
-        width: auto;
-        flex-direction: row;
-        justify-content: center;
-        gap: 6px;
-      }
-
-      .portrait-footer .gemini-tools .gemini-badge {
-        width: 36px;
-        min-width: 36px;
-        min-height: 36px;
-        padding: 5px;
-      }
-
-      .portrait-footer .gemini-tools .qr-trigger {
-        width: 36px;
-        min-height: 36px;
-        padding: 5px;
-      }
-
-      .portrait-footer .gemini-tools .qr-trigger img {
-        width: 21px;
-        height: 21px;
-      }
-
-      .portrait-photo {
-        width: min(76%, 260px);
-        max-height: none;
-      }
-
-      .portrait-nameplate {
-        width: 100%;
-        max-width: 460px;
-        padding: 7px 9px;
-      }
-
-      .portrait-nameplate strong {
-        font-size: 0.9rem;
-      }
-
-      .portrait-nameplate span {
-        font-size: 0.68rem;
-      }
-
-      .portrait-nameplate .nameplate-unit {
-        font-size: 0.64rem;
-      }
-
-      .qr-dialog-panel {
-        padding: 16px;
-      }
-
-      .qr-dialog img {
-        width: min(280px, 78vw);
-      }
-
-      .stat-row {
-        grid-template-columns: 1fr;
-      }
-
-      .deck-controls {
-        align-items: center;
-        flex-direction: row;
-        gap: 10px;
-      }
-
-      .control-group {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .nav-btn {
-        width: 100%;
-        min-width: 0;
-        min-height: 40px;
-      }
-
-      .prompt-top {
-        align-items: flex-start;
-        flex-wrap: wrap;
-      }
-
-      .model-requirement {
-        align-items: flex-start;
-        gap: 10px;
-        margin-top: 14px;
-        padding: 12px 13px;
-      }
-
-      .model-requirement span {
-        font-size: 0.86rem;
-        line-height: 1.4;
-      }
-
-      pre {
-        max-height: 100%;
-        padding: 14px;
-        font-size: 0.78rem;
-        line-height: 1.55;
-        overflow: auto;
-      }
-
-      #image-prompt {
-        max-height: min(45svh, 380px);
-        overflow: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .content-card,
-      .content-card.prompt-slide {
-        height: 100%;
-        max-height: 100%;
-        min-height: 0;
-        overflow: auto;
-        -webkit-overflow-scrolling: touch;
-      }
-
-      .content-card.template-slide {
-        overflow: auto;
-      }
-
-      .content-card.objective-slide {
-        overflow: auto;
-      }
-
-      .prompt-slide .prompt-box {
-        min-height: 0;
-        overflow: hidden;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .deck-topbar,
-      .deck-controls {
-        padding-inline: 10px;
-      }
-
-      .deck-topbar {
-        gap: 5px;
-      }
-
-      .slide-dots {
-        gap: 5px;
-        width: calc((21px * 5) + (5px * 4));
-        max-width: calc((21px * 5) + (5px * 4));
-      }
-
-      .slide-dot {
-        width: 21px;
-        height: 21px;
-        flex-basis: 21px;
-        font-size: 0.6rem;
-      }
-
-      .model-requirement {
-        flex-direction: column;
-      }
-
-      .portrait-footer .gemini-tools {
-        gap: 5px;
-      }
-
-      .portrait-footer .gemini-tools .gemini-badge {
-        width: 34px;
-        min-width: 34px;
-        min-height: 34px;
-        padding: 5px;
-      }
-
-      .portrait-footer .gemini-tools .qr-trigger {
-        width: 34px;
-        min-height: 34px;
-      }
-
-      .counter {
-        min-width: 50px;
-        padding-inline: 6px;
-        font-size: 0.78rem;
-      }
-
-      .fullscreen-btn {
-        width: 34px;
-        height: 34px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-    .guidance {
-      margin-top: 16px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.88);
-    }
-
+    .guidance { margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
     .guidance > summary {
-      padding: 14px 16px;
-      color: #174569;
-      font-weight: 850;
-      line-height: 1.4;
-      cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 18px;
+      list-style: none; cursor: pointer; font-weight: 600; color: var(--ink);
     }
+    .guidance > summary::-webkit-details-marker { display: none; }
+    .guidance > summary::after { content: "+"; flex: none; font-size: 20px; font-weight: 500; line-height: 1; color: var(--accent); }
+    .guidance[open] > summary::after { content: "−"; }
+    .guidance > summary:hover { color: var(--accent); }
+    .guidance-body { padding: 14px 18px 16px; border-top: 1px solid var(--line); font-size: 15.5px; }
+    .guidance-body p { margin: 0 0 10px; }
+    .guidance-body p:last-child { margin-bottom: 0; }
+    .guidance-body ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+    .guidance-body .actions { margin-top: 12px; }
+    .category-definitions { margin: 0; display: grid; grid-template-columns: minmax(180px, 230px) minmax(0, 1fr); gap: 10px 18px; }
+    .category-definitions dt { font-weight: 600; color: var(--ink); }
+    .category-definitions dd { margin: 0; }
 
-    .guidance > summary:focus-visible,
-    pre[tabindex]:focus-visible {
-      outline: 3px solid var(--blue);
-      outline-offset: -3px;
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 16px;
+      border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink);
+      font-size: 15px; font-weight: 600; line-height: 1.3; text-decoration: none; cursor: pointer; text-align: center;
     }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary, .btn.gold { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn.primary:hover, .btn.gold:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn svg, .btn .icon { flex: none; width: 18px; height: 18px; }
 
-    .guidance-body { padding: 0 16px 16px; }
-    .guidance-body p { color: var(--muted); line-height: 1.55; }
-    .guidance .prompt-box { margin: 0 12px 12px; }
-    .guidance pre { max-height: min(48svh, 440px); }
-    .category-definitions { margin: 0; }
-    .category-definitions dt { margin-top: 14px; color: #174569; font-weight: 850; }
-    .category-definitions dd { margin: 6px 0 0; color: var(--muted); line-height: 1.5; }
-    /* Pembaikan responsif dan slaid status (3 Dis 2026) */
-    .slide { align-content: safe center; }
-    .hero-grid, .two-col { overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; }
-    .lead { margin-top: 12px; }
-    .pill-link { text-decoration: none; border-color: rgba(37, 99, 235, 0.45); background: linear-gradient(180deg, #eff6ff, #dbeafe); color: #1d4ed8; }
-    .pill-link:hover, .pill-link:focus-visible { background: #dbeafe; }
-    .status-slide { width: 100%; min-width: 0; max-width: 1120px; }
-    .hero-topic-row { flex-wrap: wrap; overflow-x: visible; }
-    .st-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
-    .st-sum { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-    .st-sum b { font-size: 1.5rem; line-height: 1.1; }
-    .st-sum span { color: var(--muted); font-size: 0.84rem; font-weight: 700; }
-    .st-sum.st-ok b { color: #166534; }
-    .st-sum.st-info b { color: #1e40af; }
-    .st-sum.st-warn b { color: #92400e; }
-    .st-sum.st-idle b { color: #475569; }
-    .sek-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
-    .sek-card { min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(255, 255, 255, 0.92); font-size: 0.84rem; line-height: 1.4; }
-    .sek-card p { margin: 4px 0 0; color: var(--muted); }
-    .sek-card .sek-ua { color: var(--text); font-weight: 700; }
-    .sek-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .sek-head span { color: var(--blue); font-size: 0.78rem; font-weight: 800; white-space: nowrap; }
-    .status-slide .callout { margin-top: 14px; }
-    .status-wrap { max-width: 100%; margin-top: 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
-    .status-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 0.84rem; line-height: 1.4; }
-    .status-table th, .status-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: break-word; }
-    .status-table thead th { position: sticky; top: 0; background: #0f4c81; color: #fff; font-size: 0.78rem; font-weight: 800; }
-    .status-table tbody th { font-weight: 800; color: var(--text); white-space: nowrap; }
-    .status-table td:first-child { white-space: nowrap; }
-    .status-table tbody tr:nth-child(4n+1) td, .status-table tbody tr:nth-child(4n+1) th { border-top: 2px solid rgba(15, 76, 129, 0.25); }
-    .status-table a { color: #1d4ed8; font-weight: 700; white-space: nowrap; }
-    .status-table .nil { color: var(--soft); }
-    .st { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; white-space: nowrap; }
-    .st-ok { background: #dcfce7; color: #166534; }
-    .st-info { background: #dbeafe; color: #1e40af; }
-    .st-warn { background: #fef3c7; color: #92400e; }
-    .st-idle { background: #f1f5f9; color: #475569; }
-    .status-note { margin: 12px 0 0; color: var(--muted); font-size: 0.84rem; line-height: 1.5; }
-    .folder-actions { flex-wrap: wrap; }
+    .prompt-box { margin-top: 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; min-width: 0; }
+    .prompt-top {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px 10px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line);
+      font-size: 14.5px; font-weight: 600; color: var(--ink);
+    }
+    .prompt-top .btn { min-height: 36px; padding: 6px 12px; font-size: 14px; }
+    pre {
+      margin: 0; padding: 14px 16px; max-height: 340px; overflow: auto;
+      font-size: 14.5px; line-height: 1.6; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .model-requirement {
+      display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: start;
+      margin-top: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    }
+    .model-requirement > strong { padding: 3px 10px; border-radius: 6px; background: var(--brand); color: #fff; font-size: 14px; }
 
-    @media (max-width: 980px) {
-      .hero-grid, .two-col { grid-template-rows: none; grid-auto-rows: max-content; }
-      .hero-grid > *, .two-col > * { align-self: start; }
-      .sek-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .status-wrap { overflow-x: visible; border: 0; background: transparent; }
-      .status-table { min-width: 0; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .two-col > div:first-child:not(.panel) { padding-top: 8px; }
+    .bonus-prompt-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+    .bonus-prompt-stack .prompt-box { margin-top: 0; display: flex; flex-direction: column; }
+    .bonus-prompt-stack pre { max-height: 230px; font-size: 14px; }
+
+    /* ---------- Slaid 1 dan 11 ---------- */
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr); gap: 44px; align-items: center; padding: 24px 0; }
+    .slide[data-slide="1"] .slide-title { display: block; }
+    .title-line { display: block; font-size: 46px; line-height: 1.12; font-weight: 700; color: var(--ink); }
+    .title-line.is-compact { margin-top: 10px; font-size: 30px; line-height: 1.25; font-weight: 600; color: var(--brand); }
+    .hero-support { margin-top: 26px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; min-height: 34px; padding: 4px 14px; border: 1px solid var(--line);
+      border-radius: 999px; background: var(--surface); font-size: 14px; font-weight: 500; color: var(--text);
+    }
+    .pill-link { border-color: var(--accent); color: var(--accent); font-weight: 600; text-decoration: none; }
+    .pill-link:hover { background: var(--accent); color: #fff; }
+    .signal-card { padding: 20px; }
+    .signal-content { display: flex; flex-direction: column; gap: 16px; }
+    .portrait-stage {
+      position: relative; display: flex; align-items: flex-end; justify-content: center; height: 320px;
+      border-radius: 10px; background: linear-gradient(180deg, var(--accent-soft), var(--surface-2)); overflow: hidden;
+    }
+    .portrait-orbit { display: none; }
+    .portrait-photo { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom; }
+    .portrait-footer { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+    .portrait-nameplate { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .portrait-nameplate strong { font-size: 17px; line-height: 1.3; }
+    .portrait-nameplate span { font-size: 14px; line-height: 1.4; color: var(--muted); }
+    .gemini-tools { display: flex; gap: 8px; }
+    .gemini-badge, .qr-trigger {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: 1; min-width: 0; height: 40px; padding: 0 12px;
+      border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); color: var(--ink);
+      font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+    }
+    .gemini-badge:hover, .qr-trigger:hover { border-color: var(--accent); color: var(--accent); }
+    .gemini-badge svg { width: 18px; height: 18px; }
+    .qr-trigger img { width: 20px; height: 20px; }
+    .gemini-badge span, .qr-trigger span { position: static; width: auto; height: auto; margin: 0; clip: auto; overflow: visible; white-space: nowrap; }
+
+    /* ---------- Slaid 12: status ---------- */
+    .status-slide { max-width: 1120px; }
+    .st-overview { margin-top: 24px; }
+    .st-summary { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+    .st-sum { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid var(--line); border-top: 4px solid; border-radius: 10px; background: var(--surface); }
+    .st-sum b { font-size: 30px; line-height: 1.1; font-weight: 700; }
+    .st-sum span { font-size: 14.5px; color: var(--muted); }
+    .st-sum.st-ok { border-top-color: var(--ok); } .st-sum.st-ok b { color: var(--ok); }
+    .st-sum.st-info { border-top-color: var(--info); } .st-sum.st-info b { color: var(--info); }
+    .st-sum.st-warn { border-top-color: var(--warn); } .st-sum.st-warn b { color: var(--warn); }
+    .st-sum.st-idle { border-top-color: var(--idle); } .st-sum.st-idle b { color: var(--idle); }
+    .st-bar { display: flex; height: 10px; margin-top: 14px; border-radius: 999px; overflow: hidden; background: var(--idle-bg); }
+    .st-bar > span { height: 100%; }
+    .st-bar .st-ok, .dot.st-ok { background: var(--ok); }
+    .st-bar .st-info, .dot.st-info { background: var(--info); }
+    .st-bar .st-warn, .dot.st-warn { background: #c08a2a; }
+    .st-bar .st-idle, .dot.st-idle { background: #a3acb8; }
+    .sek-grid { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
+    .sek-card { display: flex; flex-direction: column; gap: 8px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); min-width: 0; }
+    .sek-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sek-head strong { font-size: 17px; color: var(--brand); }
+    .sek-head span { font-size: 13px; font-weight: 600; color: var(--muted); }
+    .sek-name { margin: 0; font-size: 14px; line-height: 1.4; color: var(--text); }
+    .ua-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+    .ua-chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 13px; font-weight: 600; color: var(--ink); }
+    .dot { flex: none; width: 9px; height: 9px; border-radius: 50%; }
+    .sek-zon { margin: auto 0 0; font-size: 13px; line-height: 1.4; color: var(--muted); }
+    .table-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 28px 0 12px; }
+    .table-head .block-title { margin: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn { min-height: 34px; padding: 4px 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .chip-btn.is-on { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .status-wrap { border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; }
+    .status-table { width: 100%; min-width: 0; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+    .status-table th, .status-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+    .status-table thead th { background: var(--surface-2); font-size: 13px; font-weight: 600; color: var(--muted); }
+    .status-table tbody tr:last-child > * { border-bottom: 0; }
+    .status-table tbody tr:hover { background: var(--surface-2); }
+    .status-table tbody th, .status-table td:first-child { white-space: nowrap; font-weight: 600; color: var(--ink); }
+    .status-table a { white-space: nowrap; font-weight: 600; text-decoration: none; }
+    .status-table a:hover { text-decoration: underline; }
+    .nil { color: var(--muted-2); }
+    .st { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+    .st.st-ok { background: var(--ok-bg); color: var(--ok); }
+    .st.st-info { background: var(--info-bg); color: var(--info); }
+    .st.st-warn { background: var(--warn-bg); color: var(--warn); }
+    .st.st-idle { background: var(--idle-bg); color: var(--idle); }
+    .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 24px; }
+    .info-box { padding: 4px 18px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); min-width: 0; }
+    .info-box .block-title { margin: 14px 0 10px; font-size: 16px; }
+    .status-def, .log-list { list-style: none; display: grid; gap: 10px; margin: 0; padding: 0; font-size: 14.5px; line-height: 1.5; }
+    .status-def li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .status-def .st { justify-self: start; }
+    .log-list li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 10px; }
+    .log-list b { font-size: 14px; }
+    .folder-actions { margin-top: 12px; }
+
+    /* ---------- Slaid 13: mekanisme ---------- */
+    .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; padding: 0; counter-reset: s; }
+    .step { counter-increment: s; display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); min-width: 0; }
+    .step::before { content: counter(s); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 600; }
+    .step h3 { margin: 4px 0 0; font-size: 16.5px; line-height: 1.35; color: var(--ink); }
+    .step p { margin: 0; font-size: 14.5px; line-height: 1.55; }
+    .step .who { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; color: var(--accent); }
+    .rule-table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
+    .rule-table th, .rule-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    .rule-table thead th { background: var(--surface-2); font-size: 13px; font-weight: 600; color: var(--muted); }
+    .rule-table tbody tr:last-child > * { border-bottom: 0; }
+    .mech-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 8px; align-items: start; }
+    .mech-grid .prompt-box { margin-top: 0; }
+
+    /* ---------- Dialog dan toast ---------- */
+    .qr-dialog { width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 14px; box-shadow: 0 20px 60px rgba(20, 33, 61, .25); }
+    .qr-dialog::backdrop { background: rgba(20, 33, 61, .55); }
+    .qr-dialog-panel { padding: 20px; }
+    .qr-dialog-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .qr-dialog-title { margin: 0; font-size: 18px; color: var(--ink); }
+    .qr-close { min-height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); font-weight: 600; cursor: pointer; }
+    .qr-dialog img { display: block; width: 100%; border-radius: 8px; }
+    .qr-dialog-note { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+    .toast {
+      position: fixed; left: 50%; bottom: 92px; z-index: 80; transform: translate(-50%, 12px); opacity: 0; pointer-events: none;
+      padding: 10px 18px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 14.5px; font-weight: 600;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ---------- Skrin penuh: sembunyi menu sisi ---------- */
+    body.is-fs .app { grid-template-columns: minmax(0, 1fr); }
+    body.is-fs .sidenav { display: none; }
+    body.is-fs .main-col { grid-column: 1; }
+
+    /* ---------- Responsif ---------- */
+    @media (max-width: 1240px) {
+      .sek-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1100px) {
+      .app { grid-template-columns: minmax(0, 1fr); }
+      .main-col { grid-column: 1; }
+      .menu-btn { display: inline-grid; }
+      .sidenav {
+        position: fixed; top: var(--topbar); left: 0; bottom: 0; z-index: 60; width: min(300px, 86vw); height: auto;
+        transform: translateX(-100%); transition: transform .2s ease; box-shadow: 0 10px 40px rgba(20, 33, 61, .18);
+      }
+      body.nav-open .sidenav { transform: none; }
+      body.nav-open .nav-backdrop { display: block; position: fixed; inset: var(--topbar) 0 0 0; z-index: 55; background: rgba(20, 33, 61, .35); }
+      .deck { padding: 28px 24px 24px; }
+      .deck-controls { padding: 10px 24px; }
+      .hero-grid, .two-col, .mech-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid { gap: 28px; padding: 8px 0; }
+      .bonus-prompt-stack { grid-template-columns: minmax(0, 1fr); }
+      body.is-fs .sidenav { display: block; }
+    }
+    @media (max-width: 900px) {
+      .status-wrap { border: 0; overflow: visible; }
       .status-table thead { display: none; }
-      .status-table, .status-table tbody, .status-table tr { display: block; }
-      .status-table tr { margin: 0 0 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; overflow: hidden; }
-      .status-table th, .status-table td { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 8px; padding: 7px 10px; border-bottom: 1px solid var(--line); }
-      .status-table tr > :last-child { border-bottom: 0; }
-      .status-table th::before, .status-table td::before { content: attr(data-label); color: var(--muted); font-size: 0.74rem; font-weight: 800; }
-      .status-table tbody th { background: #f1f7ff; }
-      .status-table tbody tr:nth-child(4n+1) td, .status-table tbody tr:nth-child(4n+1) th { border-top: 0; }
+      .status-table, .status-table tbody, .status-table tr { display: block; width: 100%; }
+      .status-table tr { margin-bottom: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; }
+      .status-table tbody tr:hover { background: var(--surface); }
+      .status-table tbody th, .status-table td {
+        display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 10px; padding: 8px 14px;
+        white-space: normal; border-bottom: 1px solid var(--line);
+      }
+      .status-table tbody tr > *:last-child { border-bottom: 0; }
+      .status-table tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
+      .status-table tbody tr:last-child > *:last-child { border-bottom: 0; }
+      .status-table tbody th::before, .status-table td::before { content: attr(data-label); font-size: 13px; font-weight: 600; color: var(--muted); }
+      .status-table tbody th { background: var(--surface-2); }
+      .info-grid { grid-template-columns: minmax(0, 1fr); }
+      .category-definitions { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+      .category-definitions dd { margin-bottom: 10px; }
     }
-
-    @media (max-width: 760px) {
+    @media (max-width: 640px) {
+      :root { --topbar: 58px; }
+      .deck-topbar { padding: 0 12px; gap: 8px; }
+      .brand-mark { width: 34px; height: 34px; }
+      .brand-logo { width: 32px; height: 32px; }
+      .brand-name { font-size: 14px; }
+      .brand-sub { font-size: 12px; }
+      .counter { display: none; }
+      .fullscreen-btn { display: none; }
+      .brand-sub { display: none; }
+      .brand-name { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+      .nav-target { white-space: normal; }
+      .deck { padding: 18px 12px 20px; }
+      .pad { padding: 22px 18px; }
+      .slide-title { font-size: 25px; }
+      .subtitle, .lead { font-size: 16px; }
+      .title-line { font-size: 34px; }
+      .title-line.is-compact { font-size: 22px; }
+      .portrait-stage { height: 260px; }
+      .number-list > li { padding: 12px; gap: 12px; }
       .st-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sek-grid { grid-template-columns: 1fr; }
+      .sek-grid, .steps { grid-template-columns: minmax(0, 1fr); }
+      .status-def li, .log-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .deck-controls { padding: 8px 12px; }
+      .nav-btn { padding: 6px 12px; min-height: 48px; }
+      .nav-target { font-size: 14px; }
+      .actions .btn { flex: 1 1 auto; }
+      .model-requirement { grid-template-columns: minmax(0, 1fr); }
+      .status-table tbody th, .status-table td { grid-template-columns: 7.4em minmax(0, 1fr); gap: 8px; padding: 8px 12px; }
+      .status-table .st { white-space: normal; }
+      .rule-table thead { display: none; }
+      .rule-table, .rule-table tbody, .rule-table tr, .rule-table td { display: block; width: 100%; }
+      .rule-table tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+      .rule-table td { padding: 4px 12px; border: 0; }
+      .rule-table td:first-child { font-weight: 600; }
     }
-
-
+    @media print {
+      .deck-topbar, .sidenav, .deck-controls, .progress-track { display: none; }
+      .app { display: block; }
+      .slide { display: block !important; break-after: page; }
+    }
   </style>
 </head>
 <body>
@@ -2131,13 +417,13 @@
 
   <div class="app">
     <header class="deck-topbar">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu slaid" aria-expanded="false" aria-controls="sideNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       <div class="brand" aria-label="Custom Gemini untuk Analisis Laporan Audit">
         <span class="brand-mark" aria-hidden="true">
           <img class="brand-logo" src="assets/jata-negara.svg" alt="">
         </span>
-        <span class="brand-name">Custom Gemini: Analisis Laporan Audit</span>
+        <span class="brand-text"><span class="brand-name">Custom Gemini V7: Analisis Laporan Audit</span><span class="brand-sub">Unit Audit Dalam, Kementerian Pendidikan Tinggi</span></span>
       </div>
-      <nav class="slide-dots" id="slideDots" aria-label="Navigasi slaid"></nav>
       <div class="top-actions">
         <span class="counter" id="slideCounter">1 / 11</span>
         <button class="fullscreen-btn" id="fullscreenBtn" type="button" aria-label="Masuk skrin penuh" aria-pressed="false" title="Masuk skrin penuh">
@@ -2164,9 +450,12 @@
         </button>
       </div>
     </header>
+    <aside class="sidenav" id="sideNav"><nav id="slideDots" aria-label="Senarai slaid"></nav></aside>
+    <div class="nav-backdrop" id="navBackdrop"></div>
+    <div class="main-col">
 
     <main class="deck" aria-live="polite">
-      <section class="slide is-active" data-slide="1" aria-labelledby="slide-1-title">
+      <section class="slide is-active" data-slide="1" data-nav="Pengenalan" data-group="Pengenalan" aria-labelledby="slide-1-title">
         <div class="hero-grid">
           <div>
             <h1 class="slide-title" id="slide-1-title">
@@ -2181,6 +470,7 @@
                 <span class="pill">Prompt Standard</span>
                 <span class="pill">Hasil Analisis</span>
                 <a class="pill pill-link" href="#12">Status Analisis UA</a>
+                <a class="pill pill-link" href="#13">Cara lapor kemajuan</a>
               </div>
             </div>
           </div>
@@ -2221,10 +511,10 @@
         </div>
       </section>
 
-      <section class="slide" data-slide="2" aria-labelledby="slide-2-title">
+      <section class="slide" data-slide="2" data-nav="Aliran kerja keseluruhan" data-group="Pengenalan" aria-labelledby="slide-2-title">
         <div class="content-card panel pad objective-slide">
-          <p class="eyeline">Tujuan Mengajar</p>
-          <h2 class="slide-title small one-line-title" id="slide-2-title">Custom Gemini langkah demi langkah</h2>
+          <p class="eyeline">Tujuan Latihan</p>
+          <h2 class="slide-title small" id="slide-2-title">Custom Gemini langkah demi langkah</h2>
           <p class="subtitle">Slaid ini ialah panduan latihan amali untuk membantu warga UAD membuat analisis laporan audit menggunakan Custom Gemini, daripada membuka pautan hingga hasil analisis sedia dibentangkan.</p>
           <ol class="number-list">
             <li>Memahami tujuan latihan: menghasilkan analisis laporan audit yang seragam, boleh disemak dan mudah dibentangkan.</li>
@@ -2237,11 +527,11 @@
         </div>
       </section>
 
-      <section class="slide" data-slide="3" aria-labelledby="slide-3-title">
+      <section class="slide" data-slide="3" data-nav="1. Buka Gem V7" data-group="Panduan Gem V7 (8 langkah)" aria-labelledby="slide-3-title">
         <div class="two-col">
           <div>
-            <p class="eyeline">Langkah 1 / 8 - Akses Custom Gemini V7</p>
-            <h2 class="slide-title small one-line-title" id="slide-3-title">Buka Custom Gemini V7</h2>
+            <p class="eyeline">Langkah 1 daripada 8 · Akses Custom Gemini V7</p>
+            <h2 class="slide-title small" id="slide-3-title">Buka Custom Gemini V7</h2>
             <p class="subtitle">Buka Gem “Analisis Penuh - V7 - 7 Kategori” menggunakan akaun e-mel rasmi MyGovUC (@mohe.gov.my). Gem V7 dikongsi dalam organisasi MyGovUC; akaun Gmail peribadi tidak boleh membukanya.</p>
             <div class="model-requirement" role="note" aria-label="Panduan penggunaan Gem V7">
               <strong>V7</strong>
@@ -2263,15 +553,15 @@
               <div class="prompt-top">Pautan Custom Gemini V7 (MyGovUC)</div>
               <pre id="gem-link" tabindex="0">https://gemini.google.com/gem/1gVfBexcoz7m6RuwtzZM26kSmME-b7gld?usp=sharing</pre>
             </div>
-            <details class="guidance" id="gem-downloads"><summary>Rujukan / sandaran pilihan • Arahan Gem V7 + arkib V6.1</summary><div class="guidance-body"><p>Arahan V7 ialah satu fail lengkap (menggantikan V6 + tambahan V6.1). Fail V6.1 dikekalkan sebagai arkib.</p><div class="actions"><a class="btn" href="downloads/Arahan_Gem_V7.txt" download>Arahan Gem V7 (.txt)</a><a class="btn" href="downloads/Prompt_Penuh_V7.txt" download>Prompt Penuh V7 (.txt)</a><a class="btn" href="downloads/Markah_Risiko_4x4.pdf" download>Matriks risiko 4×4 (.pdf)</a><a class="btn" href="downloads/Panduan_7_Kategori_Isu_Audit_V6.txt" download>Arkib: Panduan 7 kategori V6 (.txt)</a><a class="btn" href="downloads/Instruction_Gem_Penganalisis_Audit_V6_Kod_Tajuk.txt" download>Arkib: Arahan Gem V7 (.txt)</a><a class="btn" href="downloads/Tambahan_Logik_V6.1.txt" download>Arkib: Tambahan logik V6.1 (.txt)</a></div></div></details>
+            <details class="guidance" id="gem-downloads"><summary>Rujukan / sandaran pilihan • Arahan Gem V7 + arkib V6.1</summary><div class="guidance-body"><p>Arahan V7 ialah satu fail lengkap (menggantikan V6 + tambahan V6.1). Fail V6.1 dikekalkan sebagai arkib.</p><div class="actions"><a class="btn" href="downloads/Arahan_Gem_V7.txt" download>Arahan Gem V7 (.txt)</a><a class="btn" href="downloads/Prompt_Penuh_V7.txt" download>Prompt Penuh V7 (.txt)</a><a class="btn" href="downloads/Markah_Risiko_4x4.pdf" download>Matriks risiko 4×4 (.pdf)</a><a class="btn" href="downloads/Panduan_7_Kategori_Isu_Audit_V6.txt" download>Arkib: Panduan 7 kategori V6 (.txt)</a><a class="btn" href="downloads/Instruction_Gem_Penganalisis_Audit_V6_Kod_Tajuk.txt" download>Arkib: Arahan Gem V6 (.txt)</a><a class="btn" href="downloads/Tambahan_Logik_V6.1.txt" download>Arkib: Tambahan logik V6.1 (.txt)</a></div></div></details>
           </div>
         </div>
       </section>
 
-      <section class="slide" data-slide="4" aria-labelledby="slide-4-title">
+      <section class="slide" data-slide="4" data-nav="2. Muat naik dokumen" data-group="Panduan Gem V7 (8 langkah)" aria-labelledby="slide-4-title">
         <div class="content-card panel pad">
-          <p class="eyeline">Langkah 2 / 8 - Muat Naik Dokumen</p>
-          <h2 class="slide-title small one-line-title" id="slide-4-title">Muat naik dokumen tajuk pengauditan</h2>
+          <p class="eyeline">Langkah 2 daripada 8 · Muat Naik Dokumen</p>
+          <h2 class="slide-title small" id="slide-4-title">Muat naik dokumen tajuk pengauditan</h2>
           <p class="lead">Gunakan laporan pengauditan bagi entiti yang sama. Bilangan fail dan tajuk mengikut dokumen sebenar; contoh sintetik V6 turut tersedia untuk latihan.</p>
           <ol class="number-list">
             <li>Buka sesi Custom Gemini V7 yang baharu dan muat naik dokumen yang dibenarkan organisasi.</li>
@@ -2293,10 +583,10 @@
         </div>
       </section>
 
-      <section class="slide" data-slide="5" aria-labelledby="slide-5-title">
+      <section class="slide" data-slide="5" data-nav="3. Prompt penuh" data-group="Panduan Gem V7 (8 langkah)" aria-labelledby="slide-5-title">
         <div class="content-card panel pad prompt-slide">
-          <p class="eyeline">Langkah 3 / 8 - Prompt Standard</p>
-          <h2 class="slide-title small one-line-title" id="slide-5-title">Prompt penuh untuk semua peserta</h2>
+          <p class="eyeline">Langkah 3 daripada 8 · Prompt Standard</p>
+          <h2 class="slide-title small" id="slide-5-title">Prompt penuh untuk semua peserta</h2>
           <p class="lead">Selepas semua dokumen dimuat naik, salin prompt ini, tampal di Custom Gemini V7 dan tekan Enter. Prompt ini ringkas kerana semua peraturan telah dimasukkan dalam Gem. Pada setiap CHECKPOINT V7, taip TERUSKAN.</p>
           <div class="prompt-box">
             <div class="prompt-top">
@@ -2313,10 +603,10 @@ Jangan ringkaskan, gabungkan atau gugurkan penemuan untuk memendekkan jawapan. J
         </div>
       </section>
 
-      <section class="slide" data-slide="6" aria-labelledby="slide-6-title">
+      <section class="slide" data-slide="6" data-nav="4. Semak struktur hasil" data-group="Panduan Gem V7 (8 langkah)" aria-labelledby="slide-6-title">
         <div class="content-card panel pad">
-          <p class="eyeline">Langkah 4 / 8 - Semak Struktur Hasil</p>
-          <h2 class="slide-title small one-line-title" id="slide-6-title">Semak hasil: 6 bahagian + Lampiran A–C</h2>
+          <p class="eyeline">Langkah 4 daripada 8 · Semak Struktur Hasil</p>
+          <h2 class="slide-title small" id="slide-6-title">Semak hasil: 6 bahagian + Lampiran A–C</h2>
           <p class="lead">Hasil analisis Custom Gemini mesti disediakan dalam format yang sama supaya mudah dimasukkan ke dalam slaid.</p>
           <ol class="number-list" id="report-structure"><li><span>Tajuk Analisis + <b>Lampiran A</b> Inventori Liputan (DISEMAK / SEBAHAGIAN / TIDAK DAPAT DISEMAK) — Peringkat 1</span></li><li>Ringkasan Eksekutif — 2A Senarai Pengauditan dan Kod Tajuk (Peringkat 1); 2B Ringkasan Prestasi dan 2C Naratif (Peringkat 4)</li><li>Analisis Mengikut Tajuk dan Daftar Penemuan Utama — Peringkat 2, kelompok maksimum 12 ID (satu-satunya tempat ID diwujudkan)</li><li>Isu Audit Berulang (4A, ≥2 Kod Tajuk) dan Trend / Isu Kronik (4B) — Peringkat 3</li><li>7 Kategori dan Tahap Risiko — 5A jadual ringkas satu baris setiap ID, 5B justifikasi, 5C K5/K6/K7, 5D/5E kiraan</li><li><span>Rumusan, Tahap Risiko Keseluruhan, Konsistensi Penarafan dan Fokus Pengurusan + <b>Lampiran B</b> Semakan QA dan <b>Lampiran C</b> Batasan — Peringkat 4</span></li></ol>
           <div class="callout">Analisis hanya lengkap apabila keluar baris “ANALISIS V7 LENGKAP — N = …”. Lampiran B mesti semua LULUS (ID B3 = B5, R = L × I, jumlah kategori dan risiko = N). Jika ada GAGAL, minta Gem membetulkannya sebelum dipindahkan ke slaid.</div>
@@ -2325,10 +615,10 @@ Jangan ringkaskan, gabungkan atau gugurkan penemuan untuk memendekkan jawapan. J
         </div>
       </section>
 
-      <section class="slide" data-slide="7" aria-labelledby="slide-7-title">
+      <section class="slide" data-slide="7" data-nav="5. Pecahkan maklumat" data-group="Panduan Gem V7 (8 langkah)" aria-labelledby="slide-7-title">
         <div class="content-card panel pad">
-          <p class="eyeline">Langkah 5 / 8 - Pecahkan Maklumat</p>
-          <h2 class="slide-title small one-line-title" id="slide-7-title">Tanya Custom Gemini untuk memecahkan maklumat</h2>
+          <p class="eyeline">Langkah 5 daripada 8 · Pecahkan Maklumat</p>
+          <h2 class="slide-title small" id="slide-7-title">Tanya Custom Gemini untuk memecahkan maklumat</h2>
           <p class="subtitle">Selepas analisis disediakan, gunakan Bonus 1–9 dalam Gem V7 untuk petikan atau semakan susulan. Bonus 10 digunakan dalam sembang Gemini baharu selepas semakan juruaudit.</p>
           <div class="bonus-prompt-stack">
             <div class="prompt-box">
@@ -2432,10 +722,10 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         </div>
       </section>
 
-      <section class="slide" data-slide="8" aria-labelledby="slide-8-title">
+      <section class="slide" data-slide="8" data-nav="6. Semakan juruaudit" data-group="Panduan Gem V7 (8 langkah)" aria-labelledby="slide-8-title">
         <div class="content-card panel pad">
-          <p class="eyeline">Langkah 6 / 8 - Semakan Juruaudit</p>
-          <h2 class="slide-title small one-line-title" id="slide-8-title">Juruaudit menyemak semula hasil analisis</h2>
+          <p class="eyeline">Langkah 6 daripada 8 · Semakan Juruaudit</p>
+          <h2 class="slide-title small" id="slide-8-title">Juruaudit menyemak semula hasil analisis</h2>
           <p class="lead">Hasil Custom Gemini ialah draf bantuan. Juruaudit tetap perlu membuat semakan dengan dokumen sumber yang dirujuk dalam hasil Gemini.</p>
           <ul class="list" id="auditor-checklist">
             <li>Bandingkan setiap ID Penemuan dengan dokumen asal dan semak halaman, seksyen atau perenggan sokongan.</li>
@@ -2455,10 +745,10 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         </div>
       </section>
 
-      <section class="slide" data-slide="9" aria-labelledby="slide-9-title">
+      <section class="slide" data-slide="9" data-nav="7. Templat slaid" data-group="Panduan Gem V7 (8 langkah)" aria-labelledby="slide-9-title">
         <div class="content-card panel pad template-slide">
-          <p class="eyeline">Langkah 7 / 8 - Templat Slaid Seragam</p>
-          <h2 class="slide-title small one-line-title" id="slide-9-title">Masukkan hasil analisis ke templat slaid</h2>
+          <p class="eyeline">Langkah 7 daripada 8 · Templat Slaid Seragam</p>
+          <h2 class="slide-title small" id="slide-9-title">Masukkan hasil analisis ke templat slaid</h2>
           <p class="subtitle">Pindahkan hasil analisis yang telah disemak ke templat slaid supaya semua pembentangan juruaudit kelihatan seragam.</p>
           <ul class="list">
             <li>Tajuk Analisis dan Ringkasan Eksekutif menjadi slaid pembuka serta ringkasan utama.</li>
@@ -2478,10 +768,10 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         </div>
       </section>
 
-      <section class="slide" data-slide="10" aria-labelledby="slide-10-title">
+      <section class="slide" data-slide="10" data-nav="8. Rumusan visual" data-group="Panduan Gem V7 (8 langkah)" aria-labelledby="slide-10-title">
         <div class="content-card panel pad">
-          <p class="eyeline">Langkah 8 / 8 - Rumusan Visual</p>
-          <h2 class="slide-title small one-line-title" id="slide-10-title">Buat rumusan visual menggunakan Gemini Image</h2>
+          <p class="eyeline">Langkah 8 daripada 8 · Rumusan Visual</p>
+          <h2 class="slide-title small" id="slide-10-title">Buat rumusan visual menggunakan Gemini Image</h2>
           <p class="lead">Gunakan prompt berformat JSON ini bersama analisis yang telah disemak dalam sembang Gemini baharu dengan penjanaan imej. Langkah ini dilakukan selepas analisis Gem V7 selesai.</p>
           <ol class="number-list">
             <li>Sediakan analisis V7 yang disemak, termasuk Kod Tajuk, ID, tujuh kategori, N, N_sah, N_belum dan fokus pengurusan.</li>
@@ -2490,6 +780,7 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
             <li>Semak semula teks, angka, ID dan status risiko dalam imej sebelum memasukkannya ke slaid.</li>
             <li>Pastikan saiz teks jelas untuk pengurusan dan ejaan Bahasa Melayu Malaysia baku. Jika teks imej AI tersalah eja, jana semula atau hasilkan rumusan melalui templat HTML/slaid dengan data yang sama.</li>
           </ol>
+          <p class="small-note">Prompt JSON 6.2 serasi dengan hasil Gem V7. Sebutan “V6” dalam prompt merujuk struktur analisis yang sama, jadi prompt boleh digunakan tanpa pindaan.</p>
           <div class="prompt-box">
             <div class="prompt-top">
               <span>Prompt JSON 6.2 · Gem V7 · Kod Tajuk · Bacaan Pengurusan</span>
@@ -2860,11 +1151,11 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         </div>
       </section>
 
-      <section class="slide" data-slide="11" aria-labelledby="slide-11-title">
+      <section class="slide" data-slide="11" data-nav="Senarai semak akhir" data-group="Penutup" aria-labelledby="slide-11-title">
         <div class="two-col">
           <div>
             <p class="eyeline">Senarai Semak Akhir</p>
-            <h2 class="slide-title small one-line-title" id="slide-11-title">Pastikan peserta boleh melaksanakannya sendiri</h2>
+            <h2 class="slide-title small" id="slide-11-title">Pastikan peserta boleh melaksanakannya sendiri</h2>
             <p class="subtitle">Sebelum sesi tamat, pastikan peserta bukan sekadar melihat demonstrasi, tetapi boleh mengulang keseluruhan aliran kerja secara kendiri.</p>
             <ul class="list">
             <li>Buka Custom Gemini V7 dengan akaun @mohe.gov.my; pilih Carbon, Thinking High.</li>
@@ -2900,32 +1191,115 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         </div>
       </section>
 
-      <section class="slide" data-slide="12" aria-labelledby="slide-12-title">
+      <!-- STATUS-UA:MULA (dijana oleh tools/jana_status.py daripada data/status-ua.json; jangan sunting secara manual) -->
+      <section class="slide" data-slide="12" data-nav="Status analisis UA" data-group="Pemantauan" aria-labelledby="slide-12-title">
         <div class="content-card panel pad status-slide">
-          <p class="eyeline">Pemantauan - Kedudukan pada 3 Disember 2026</p>
-          <h2 class="slide-title small one-line-title" id="slide-12-title">Status analisis laporan audit universiti awam</h2>
-          <p class="lead">Sebanyak 20 UA diagihkan kepada lima seksyen, iaitu empat UA bagi setiap seksyen. Status disusun daripada e-mel UAD, Laporan Kemajuan Kerja Bil. 5/2026, folder pasukan, folder laporan PA dan kumpulan WhatsApp UAD.</p>
-          <ul class="st-summary" aria-label="Ringkasan status 20 UA"><li class="st-sum st-ok"><b>2</b><span>Selesai</span></li><li class="st-sum st-info"><b>5</b><span>Slaid dikemukakan</span></li><li class="st-sum st-warn"><b>8</b><span>Draf analisis</span></li><li class="st-sum st-idle"><b>5</b><span>Belum bermula</span></li></ul>
-          <ul class="sek-grid" aria-label="Ringkasan setiap seksyen"><li class="sek-card"><div class="sek-head"><strong>SAK 1</strong><span>1/4 slaid</span></div><p>Seksyen Audit Kewangan 1</p><p class="sek-ua">UM · USM · UMPSA · UMT</p><p class="sek-zon">Politeknik dan kolej komuniti: zon Utara</p></li><li class="sek-card"><div class="sek-head"><strong>SAK 2</strong><span>1/4 slaid</span></div><p>Seksyen Audit Kewangan 2</p><p class="sek-ua">UKM · UUM · UTHM · UMK</p><p class="sek-zon">Politeknik dan kolej komuniti: zon Sabah</p></li><li class="sek-card"><div class="sek-head"><strong>SAP 1</strong><span>2/4 slaid</span></div><p>Seksyen Audit Prestasi 1</p><p class="sek-ua">UTM · UIA · UMS · UTeM</p><p class="sek-zon">Politeknik dan kolej komuniti: zon Sarawak</p></li><li class="sek-card"><div class="sek-head"><strong>SAP 2</strong><span>0/4 slaid</span></div><p>Seksyen Audit Prestasi 2</p><p class="sek-ua">UPM · USIM · UPSI · UNISZA</p><p class="sek-zon">Politeknik dan kolej komuniti: zon Timur</p></li><li class="sek-card"><div class="sek-head"><strong>SP</strong><span>3/4 slaid</span></div><p>Seksyen Penyelarasan</p><p class="sek-ua">UiTM · UNIMAS · UNIMAP · UPNM</p><p class="sek-zon">Politeknik dan kolej komuniti: zon Tengah / Selatan</p></li></ul>
+          <p class="eyeline">Pemantauan · Kedudukan pada 3 Disember 2026</p>
+          <h2 class="slide-title small" id="slide-12-title">Status analisis laporan audit universiti awam</h2>
+          <p class="lead">Sebanyak 20 UA diagihkan kepada lima seksyen, iaitu empat UA bagi setiap seksyen. Status disusun daripada e-mel UAD, Laporan Kemajuan Kerja Bil. 5/2026, folder pasukan seksyen, folder laporan PA dan kumpulan WhatsApp UAD.</p>
+          <div class="st-overview">
+            <ul class="st-summary" aria-label="Ringkasan status 20 UA"><li class="st-sum st-ok"><b>2</b><span>Selesai</span></li><li class="st-sum st-info"><b>5</b><span>Slaid dikemukakan</span></li><li class="st-sum st-warn"><b>8</b><span>Draf analisis</span></li><li class="st-sum st-idle"><b>5</b><span>Belum bermula</span></li></ul>
+            <div class="st-bar" role="img" aria-label="Taburan status 20 UA"><span class="st-ok" style="width:10.00%"></span><span class="st-info" style="width:25.00%"></span><span class="st-warn" style="width:40.00%"></span><span class="st-idle" style="width:25.00%"></span></div>
+          </div>
+          <h3 class="block-title">Ringkasan mengikut seksyen</h3>
+          <ul class="sek-grid" aria-label="Ringkasan setiap seksyen"><li class="sek-card"><div class="sek-head"><strong>SAK 1</strong><span>1/4 slaid sedia</span></div><p class="sek-name">Seksyen Audit Kewangan 1</p><ul class="ua-chips"><li class="ua-chip"><span class="dot st-idle" aria-hidden="true"></span>UM<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip"><span class="dot st-warn" aria-hidden="true"></span>USM<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip"><span class="dot st-warn" aria-hidden="true"></span>UMPSA<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip"><span class="dot st-info" aria-hidden="true"></span>UMT<span class="sr-only"> – Slaid dikemukakan</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Utara</p></li><li class="sek-card"><div class="sek-head"><strong>SAK 2</strong><span>1/4 slaid sedia</span></div><p class="sek-name">Seksyen Audit Kewangan 2</p><ul class="ua-chips"><li class="ua-chip"><span class="dot st-idle" aria-hidden="true"></span>UKM<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip"><span class="dot st-idle" aria-hidden="true"></span>UUM<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip"><span class="dot st-idle" aria-hidden="true"></span>UTHM<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip"><span class="dot st-ok" aria-hidden="true"></span>UMK<span class="sr-only"> – Selesai</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Sabah</p></li><li class="sek-card"><div class="sek-head"><strong>SAP 1</strong><span>2/4 slaid sedia</span></div><p class="sek-name">Seksyen Audit Prestasi 1</p><ul class="ua-chips"><li class="ua-chip"><span class="dot st-info" aria-hidden="true"></span>UTM<span class="sr-only"> – Slaid dikemukakan</span></li><li class="ua-chip"><span class="dot st-warn" aria-hidden="true"></span>UIA<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip"><span class="dot st-idle" aria-hidden="true"></span>UMS<span class="sr-only"> – Belum bermula</span></li><li class="ua-chip"><span class="dot st-info" aria-hidden="true"></span>UTeM<span class="sr-only"> – Slaid dikemukakan</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Sarawak</p></li><li class="sek-card"><div class="sek-head"><strong>SAP 2</strong><span>0/4 slaid sedia</span></div><p class="sek-name">Seksyen Audit Prestasi 2</p><ul class="ua-chips"><li class="ua-chip"><span class="dot st-warn" aria-hidden="true"></span>UPM<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip"><span class="dot st-warn" aria-hidden="true"></span>USIM<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip"><span class="dot st-warn" aria-hidden="true"></span>UPSI<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip"><span class="dot st-warn" aria-hidden="true"></span>UNISZA<span class="sr-only"> – Draf analisis</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Timur</p></li><li class="sek-card"><div class="sek-head"><strong>SP</strong><span>3/4 slaid sedia</span></div><p class="sek-name">Seksyen Penyelarasan</p><ul class="ua-chips"><li class="ua-chip"><span class="dot st-warn" aria-hidden="true"></span>UiTM<span class="sr-only"> – Draf analisis</span></li><li class="ua-chip"><span class="dot st-info" aria-hidden="true"></span>UNIMAS<span class="sr-only"> – Slaid dikemukakan</span></li><li class="ua-chip"><span class="dot st-ok" aria-hidden="true"></span>UNIMAP<span class="sr-only"> – Selesai</span></li><li class="ua-chip"><span class="dot st-info" aria-hidden="true"></span>UPNM<span class="sr-only"> – Slaid dikemukakan</span></li></ul><p class="sek-zon">Politeknik dan kolej komuniti: zon Tengah dan Selatan</p></li></ul>
           <div class="callout">JKA 3/2026: analisis UNIMAP (SP), UTeM (SAP 1), UMT (SAK 1) dan UMK (SAK 2) dikeluarkan daripada agenda semasa Pra-JKA (30.9.2026) dan dibawa ke JKA 4/2026. Senarai tajuk JKA 4/2026 bertarikh 2.12.2026 belum memasukkan analisis UA dan perlu disahkan.</div>
+          <div class="table-head">
+            <h3 class="block-title">Butiran setiap UA</h3>
+            <div class="chip-row" role="group" aria-label="Tapis mengikut seksyen"><button class="chip-btn is-on" type="button" data-tapis="semua">Semua</button><button class="chip-btn" type="button" data-tapis="SAK 1">SAK 1</button><button class="chip-btn" type="button" data-tapis="SAK 2">SAK 2</button><button class="chip-btn" type="button" data-tapis="SAP 1">SAP 1</button><button class="chip-btn" type="button" data-tapis="SAP 2">SAP 2</button><button class="chip-btn" type="button" data-tapis="SP">SP</button></div>
+          </div>
           <div class="status-wrap" role="region" aria-label="Jadual status setiap UA" tabindex="0">
             <table class="status-table">
               <thead><tr><th scope="col">Seksyen</th><th scope="col">UA</th><th scope="col">Laporan PA 2025</th><th scope="col">Slaid analisis pasukan</th><th scope="col">Analisis AI (Akmal)</th><th scope="col">Analisis perolehan</th><th scope="col">Status</th><th scope="col">Tindakan seterusnya</th></tr></thead>
-              <tbody><tr><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UM</span></th><td data-label="Laporan PA 2025"><span>Diterima (pautan muat naik)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>USM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/USM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UMPSA</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMPSA" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UMT</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SAK%201%20-%20UMT" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UMT" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMT" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UKM</span></th><td data-label="Laporan PA 2025"><span>Diterima (Laporan Kemajuan)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UUM</span></th><td data-label="Laporan PA 2025"><span>Diterima (Laporan Kemajuan)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UTHM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UMK</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SAK%202%20-%20UMK" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UMK" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMK" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-ok">Selesai</span></span></td><td data-label="Tindakan seterusnya"><span>Sedia dibentangkan</span></td></tr><tr><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UTM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SAP%201%20-%20UTM" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UTM" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UTM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UIA</span></th><td data-label="Laporan PA 2025"><span>Diterima (16 Jun 2026)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan analisis penuh dan slaid</span></td></tr><tr><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UMS</span></th><td data-label="Laporan PA 2025"><span>Belum dikesan</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Dapatkan laporan PA daripada UMS</span></td></tr><tr><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UTeM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SAP%201%20-%20UTeM" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UTeM" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UTeM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UPM</span></th><td data-label="Laporan PA 2025"><span>Diterima (pautan muat naik)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UPM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Kemas kini analisis bagi tahun 2025</span></td></tr><tr><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>USIM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/USIM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UPSI</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UNISZA</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan analisis penuh dan slaid</span></td></tr><tr><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UiTM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UiTM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan slaid analisis</span></td></tr><tr><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UNIMAS</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SP%20-%20UNIMAS" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UNIMAS" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UNIMAS" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UNIMAP</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SP%20-%20UNIMAP" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UniMAP" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UNIMAP" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-ok">Selesai</span></span></td><td data-label="Tindakan seterusnya"><span>Sedia dibentangkan</span></td></tr><tr><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UPNM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SP%20-%20UPNM" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UPNM" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UPNM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr></tbody>
+              <tbody><tr data-seksyen="SAK 1" data-status="B"><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UM</span></th><td data-label="Laporan PA 2025"><span>Diterima (pautan muat naik)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr data-seksyen="SAK 1" data-status="A"><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>USM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/USM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr data-seksyen="SAK 1" data-status="A"><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UMPSA</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMPSA" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr data-seksyen="SAK 1" data-status="D"><td data-label="Seksyen"><span>SAK 1</span></td><th scope="row" data-label="UA"><span>UMT</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SAK%201%20-%20UMT" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UMT" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMT" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr data-seksyen="SAK 2" data-status="B"><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UKM</span></th><td data-label="Laporan PA 2025"><span>Diterima (Laporan Kemajuan)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr data-seksyen="SAK 2" data-status="B"><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UUM</span></th><td data-label="Laporan PA 2025"><span>Diterima (Laporan Kemajuan)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr data-seksyen="SAK 2" data-status="B"><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UTHM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Mulakan analisis Gem V7</span></td></tr><tr data-seksyen="SAK 2" data-status="S"><td data-label="Seksyen"><span>SAK 2</span></td><th scope="row" data-label="UA"><span>UMK</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SAK%202%20-%20UMK" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UMK" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UMK" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-ok">Selesai</span></span></td><td data-label="Tindakan seterusnya"><span>Sedia dibentangkan</span></td></tr><tr data-seksyen="SAP 1" data-status="D"><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UTM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SAP%201%20-%20UTM" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UTM" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UTM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr data-seksyen="SAP 1" data-status="A"><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UIA</span></th><td data-label="Laporan PA 2025"><span>Diterima (16 Jun 2026)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan analisis penuh dan slaid</span></td></tr><tr data-seksyen="SAP 1" data-status="B"><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UMS</span></th><td data-label="Laporan PA 2025"><span>Belum dikesan</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-idle">Belum bermula</span></span></td><td data-label="Tindakan seterusnya"><span>Dapatkan laporan PA daripada UMS</span></td></tr><tr data-seksyen="SAP 1" data-status="D"><td data-label="Seksyen"><span>SAP 1</span></td><th scope="row" data-label="UA"><span>UTeM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SAP%201%20-%20UTeM" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UTeM" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UTeM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr data-seksyen="SAP 2" data-status="A"><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UPM</span></th><td data-label="Laporan PA 2025"><span>Diterima (pautan muat naik)</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UPM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Kemas kini analisis bagi tahun 2025</span></td></tr><tr data-seksyen="SAP 2" data-status="A"><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>USIM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/USIM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr data-seksyen="SAP 2" data-status="A"><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UPSI</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan slaid analisis pasukan</span></td></tr><tr data-seksyen="SAP 2" data-status="A"><td data-label="Seksyen"><span>SAP 2</span></td><th scope="row" data-label="UA"><span>UNISZA</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><span class="nil">Tiada</span></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Sediakan analisis penuh dan slaid</span></td></tr><tr data-seksyen="SP" data-status="A"><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UiTM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><span class="nil">Belum dikemukakan</span></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UiTM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><span class="nil">Tiada</span></span></td><td data-label="Status"><span><span class="st st-warn">Draf analisis</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan slaid analisis</span></td></tr><tr data-seksyen="SP" data-status="D"><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UNIMAS</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SP%20-%20UNIMAS" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UNIMAS" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UNIMAS" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr><tr data-seksyen="SP" data-status="S"><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UNIMAP</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SP%20-%20UNIMAP" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UniMAP" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UNIMAP" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-ok">Selesai</span></span></td><td data-label="Tindakan seterusnya"><span>Sedia dibentangkan</span></td></tr><tr data-seksyen="SP" data-status="D"><td data-label="Seksyen"><span>SP</span></td><th scope="row" data-label="UA"><span>UPNM</span></th><td data-label="Laporan PA 2025"><span>Diterima</span></td><td data-label="Slaid analisis pasukan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen/SP%20-%20UPNM" target="_blank" rel="noopener">Salinan</a> · <a href="https://mohegovmy-my.sharepoint.com/personal/natrah_ismail_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS%20%26%20PENTADBIRAN/14.%20UNIVERSITI%20AWAM/LAPORAN%20UA/UPNM" target="_blank" rel="noopener">Fail asal</a></span></td><td data-label="Analisis AI (Akmal)"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29/UPNM" target="_blank" rel="noopener">Folder analisis</a></span></td><td data-label="Analisis perolehan"><span><a href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">Ada</a></span></td><td data-label="Status"><span><span class="st st-info">Slaid dikemukakan</span></span></td><td data-label="Tindakan seterusnya"><span>Muktamadkan untuk JKA</span></td></tr></tbody>
             </table>
           </div>
-          <p class="status-note">Semua pautan memerlukan log masuk akaun MyGovUC dan kebenaran folder. <b>Selesai</b>: slaid muktamad dan ditanda selesai dalam Laporan Kemajuan Kerja. <b>Slaid dikemukakan</b>: slaid analisis pasukan ada tetapi belum dibentangkan. <b>Draf analisis</b>: ada analisis AI atau analisis perolehan, tetapi belum ada slaid pasukan. <b>Belum bermula</b>: tiada hasil analisis dikesan.</p>
+          <div class="info-grid">
+            <div class="info-box">
+              <h3 class="block-title">Maksud status</h3>
+              <ul class="status-def"><li><span class="st st-ok">Selesai</span><span>Slaid muktamad dan ditanda selesai dalam Laporan Kemajuan Kerja.</span></li><li><span class="st st-info">Slaid dikemukakan</span><span>Slaid analisis pasukan sudah ada tetapi belum dibentangkan.</span></li><li><span class="st st-warn">Draf analisis</span><span>Ada analisis AI atau analisis perolehan, tetapi belum ada slaid pasukan.</span></li><li><span class="st st-idle">Belum bermula</span><span>Belum ada hasil analisis yang dikesan.</span></li></ul>
+            </div>
+            <div class="info-box">
+              <h3 class="block-title">Log kemas kini</h3>
+              <ul class="log-list"><li><b>3 Disember 2026</b><span>Laman status diwujudkan. Kedudukan awal: 2 Selesai, 5 Slaid dikemukakan, 8 Draf analisis, 5 Belum bermula.</span></li></ul>
+              <p class="small-note">Cara melaporkan kemajuan diterangkan dalam <a href="#13">slaid 13</a>.</p>
+            </div>
+          </div>
+          <h3 class="block-title">Folder rujukan</h3>
+          <p class="small-note">Semua pautan memerlukan log masuk akaun MyGovUC dan kebenaran folder.</p>
           <div class="actions folder-actions" aria-label="Folder kategori Analisis UA"><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/1.%20Rujukan%20dan%20Panduan" target="_blank" rel="noopener">1. Rujukan dan Panduan</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29" target="_blank" rel="noopener">2. Analisis AI (Akmal)</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen" target="_blank" rel="noopener">3. Analisis Pasukan Seksyen</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Slaid%20Pembentangan%20JKA" target="_blank" rel="noopener">4. Slaid Pembentangan JKA</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">5. Analisis Perolehan UA</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/5.%20Akmal%20Dokumen%20Kerja/13.%20Pemantauan%20Kerja%20Encik%20Hazree" target="_blank" rel="noopener">Hasil kerja En. Hazree</a></div>
+        </div>
+      </section>
+      <!-- STATUS-UA:TAMAT -->
+      <section class="slide" data-slide="13" data-nav="Cara lapor kemajuan" data-group="Pemantauan" aria-labelledby="slide-13-title">
+        <div class="content-card panel pad">
+          <p class="eyeline">Pemantauan · Mekanisme kemas kini</p>
+          <h2 class="slide-title small" id="slide-13-title">Cara melaporkan kemajuan analisis UA</h2>
+          <p class="lead">Laman ini ialah rujukan bersama bagi status analisis 20 UA. Status di slaid 12 dikemas kini melalui empat langkah ini supaya setiap perubahan mempunyai bukti dan direkodkan.</p>
+          <ol class="steps">
+            <li class="step"><h3>Simpan hasil kerja</h3><p>Simpan slaid atau hasil analisis terkini dalam folder UA masing-masing. Namakan fail mengikut format <b>SEKSYEN - UA - perihal</b>.</p><span class="who">Pasukan seksyen</span></li>
+            <li class="step"><h3>Hantar e-mel kemas kini</h3><p>Hantar satu e-mel bagi setiap UA kepada Penyelaras. Tajuk e-mel mesti bermula dengan <b>[STATUS UA]</b> dan menggunakan templat di bawah.</p><span class="who">Pasukan seksyen</span></li>
+            <li class="step"><h3>Semak dan kemas kini laman</h3><p>Setiap Jumaat, Penyelaras menyemak e-mel, folder dan Laporan Kemajuan Kerja, kemudian mengemas kini status dan log dengan bantuan Claude (AI).</p><span class="who">Penyelaras (UAD)</span></li>
+            <li class="step"><h3>Rujuk status terkini</h3><p>Semua warga UAD merujuk slaid 12 untuk kedudukan terkini, tindakan seterusnya dan pautan hasil setiap UA.</p><span class="who">Semua warga UAD</span></li>
+          </ol>
+          <div class="mech-grid">
+            <div>
+              <h3 class="block-title">Templat e-mel kemas kini</h3>
+              <div class="prompt-box">
+                <div class="prompt-top"><span>Tajuk: [STATUS UA] Seksyen – UA – Status terkini</span><button class="btn" type="button" data-copy-target="status-email-template">Salin templat</button></div>
+                <pre id="status-email-template" tabindex="0">Seksyen: (SAK 1 / SAK 2 / SAP 1 / SAP 2 / SP)
+UA:
+Status terkini: (Belum bermula / Draf analisis / Slaid dikemukakan / Selesai)
+Pautan hasil: (pautan fail atau folder OneDrive)
+Tindakan seterusnya:
+Tarikh sasaran:
+Isu atau halangan: (jika ada)</pre>
+              </div>
+              <div class="actions">
+                <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nurakmal%40mohe.gov.my&amp;su=%5BSTATUS%20UA%5D%20Seksyen%20%E2%80%93%20UA%20%E2%80%93%20Status%20terkini&amp;body=Seksyen%3A%20%28SAK%201%20/%20SAK%202%20/%20SAP%201%20/%20SAP%202%20/%20SP%29%0AUA%3A%0AStatus%20terkini%3A%20%28Belum%20bermula%20/%20Draf%20analisis%20/%20Slaid%20dikemukakan%20/%20Selesai%29%0APautan%20hasil%3A%20%28pautan%20fail%20atau%20folder%20OneDrive%29%0ATindakan%20seterusnya%3A%0ATarikh%20sasaran%3A%0AIsu%20atau%20halangan%3A%20%28jika%20ada%29%0A" target="_blank" rel="noopener">Tulis e-mel di Gmail</a>
+                <a class="btn" href="#12">Lihat status terkini</a>
+              </div>
+              <p class="small-note">Butang Gmail membuka e-mel baharu yang telah diisi templat. Pastikan anda log masuk dengan akaun @mohe.gov.my.</p>
+            </div>
+            <div>
+              <h3 class="block-title">Bukti bagi setiap status</h3>
+              <div class="status-wrap">
+                <table class="rule-table">
+                  <thead><tr><th scope="col">Status</th><th scope="col">Bukti yang diperlukan</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="st st-idle">Belum bermula</span></td><td>Laporan PA diterima, tetapi belum ada hasil analisis.</td></tr>
+                    <tr><td><span class="st st-warn">Draf analisis</span></td><td>Hasil Gem V7 atau analisis perolehan disimpan dalam folder.</td></tr>
+                    <tr><td><span class="st st-info">Slaid dikemukakan</span></td><td>Slaid analisis pasukan disimpan dalam folder UA dan dimaklumkan melalui e-mel.</td></tr>
+                    <tr><td><span class="st st-ok">Selesai</span></td><td>Slaid dimuktamadkan atau dibentangkan, dan ditanda Selesai dalam Laporan Kemajuan Kerja.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <details class="guidance">
+            <summary>Untuk Penyelaras: arahan kemas kini kepada Claude</summary>
+            <div class="guidance-body">
+              <p>Taip arahan <b>/kemas-kini-status-ua</b> dalam Claude Code. Claude akan:</p>
+              <ul>
+                <li>mencari e-mel bertajuk [STATUS UA] dalam peti mel nurakmal@mohe.gov.my sejak kemas kini terakhir;</li>
+                <li>menyemak folder Analisis UA, folder LAPORAN UA dan Laporan Kemajuan Kerja seksyen;</li>
+                <li>mengemas kini data status, tarikh kedudukan dan log kemas kini;</li>
+                <li>menguji laman, menerbitkannya dan melaporkan senarai perubahan kepada Penyelaras.</li>
+              </ul>
+              <p>Status hanya dinaikkan apabila buktinya ditemui. Maklumat yang belum dapat disahkan dilaporkan kepada Penyelaras dan tidak dipaparkan.</p>
+            </div>
+          </details>
         </div>
       </section>
     </main>
 
     <footer class="deck-controls">
       <div class="control-group">
-        <button class="nav-btn" id="prevBtn" type="button">Sebelumnya</button>
-        <button class="nav-btn" id="nextBtn" type="button">Seterusnya</button>
+        <button class="nav-btn" id="prevBtn" type="button"><span class="nav-dir">&larr; Sebelumnya</span><span class="nav-target" id="prevLabel"></span></button>
+        <button class="nav-btn" id="nextBtn" type="button"><span class="nav-dir">Seterusnya &rarr;</span><span class="nav-target" id="nextLabel"></span></button>
       </div>
     </footer>
+    </div>
   </div>
 
   <dialog class="qr-dialog" id="qrDialog" aria-labelledby="qrDialogTitle">
@@ -2955,14 +1329,52 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
     let current = 0;
     let toastTimer;
 
+    const dots = [];
+    const prevLabel = document.getElementById("prevLabel");
+    const nextLabel = document.getElementById("nextLabel");
+    const menuBtn = document.getElementById("menuBtn");
+    const navBackdrop = document.getElementById("navBackdrop");
+    const navLabel = (slide, index) => slide.dataset.nav || `Slaid ${index + 1}`;
+    let lastGroup = null;
     slides.forEach((slide, index) => {
+      const group = slide.dataset.group || "";
+      if (group && group !== lastGroup) {
+        const heading = document.createElement("p");
+        heading.className = "nav-group-title";
+        heading.textContent = group;
+        slideDots.appendChild(heading);
+        lastGroup = group;
+      }
       const dot = document.createElement("button");
       dot.className = "slide-dot";
       dot.type = "button";
-      dot.textContent = String(index + 1);
-      dot.setAttribute("aria-label", `Buka slaid ${index + 1}`);
-      dot.addEventListener("click", () => goToSlide(index));
+      const num = document.createElement("span");
+      num.className = "num";
+      num.textContent = String(index + 1);
+      const label = document.createElement("span");
+      label.textContent = navLabel(slide, index).replace(/^\d+\.\s*/, "");
+      dot.append(num, label);
+      dot.setAttribute("aria-label", `Slaid ${index + 1}: ${navLabel(slide, index)}`);
+      dot.addEventListener("click", () => { goToSlide(index); setNav(false); });
       slideDots.appendChild(dot);
+      dots.push(dot);
+    });
+
+    function setNav(open) {
+      document.body.classList.toggle("nav-open", open);
+      menuBtn?.setAttribute("aria-expanded", String(open));
+    }
+    menuBtn?.addEventListener("click", () => setNav(!document.body.classList.contains("nav-open")));
+    navBackdrop?.addEventListener("click", () => setNav(false));
+
+    document.querySelectorAll("[data-tapis]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const kod = chip.dataset.tapis;
+        document.querySelectorAll("[data-tapis]").forEach((c) => c.classList.toggle("is-on", c === chip));
+        document.querySelectorAll(".status-table tbody tr").forEach((row) => {
+          row.hidden = kod !== "semua" && row.dataset.seksyen !== kod;
+        });
+      });
     });
 
     function clampSlide(value) {
@@ -2976,14 +1388,7 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
     }
 
     function centerActiveDot(dot) {
-      if (!dot || slideDots.scrollWidth <= slideDots.clientWidth) return;
-      const dotLeft = dot.offsetLeft - slideDots.offsetLeft;
-      const left = dotLeft - ((slideDots.clientWidth - dot.offsetWidth) / 2);
-      const maxLeft = slideDots.scrollWidth - slideDots.clientWidth;
-      slideDots.scrollTo({
-        left: Math.min(Math.max(left, 0), maxLeft),
-        behavior: "smooth"
-      });
+      if (dot) dot.scrollIntoView({ block: "nearest" });
     }
 
     function render() {
@@ -2996,8 +1401,8 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
       const slideNumber = current + 1;
       const percentage = (slideNumber / slides.length) * 100;
       progressBar.style.width = `${percentage}%`;
-      slideCounter.textContent = `${slideNumber} / ${slides.length}`;
-      Array.from(slideDots.children).forEach((dot, index) => {
+      slideCounter.textContent = `Slaid ${slideNumber} / ${slides.length}`;
+      dots.forEach((dot, index) => {
         const active = index === current;
         dot.classList.toggle("is-active", active);
         dot.setAttribute("aria-current", active ? "step" : "false");
@@ -3005,6 +1410,8 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
       });
       prevBtn.disabled = current === 0;
       nextBtn.disabled = current === slides.length - 1;
+      prevLabel.textContent = current > 0 ? navLabel(slides[current - 1], current - 1) : "";
+      nextLabel.textContent = current < slides.length - 1 ? navLabel(slides[current + 1], current + 1) : "";
       document.title = `${slideNumber} / ${slides.length} — Gem V7 — Analisis Laporan Audit`;
       window.scrollTo(0, 0);
     }
@@ -3142,6 +1549,7 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         return;
       }
       const isFullscreen = Boolean(getFullscreenElement());
+      document.body.classList.toggle("is-fs", isFullscreen);
       fullscreenBtn.classList.toggle("is-fullscreen", isFullscreen);
       fullscreenBtn.setAttribute("aria-pressed", String(isFullscreen));
       fullscreenBtn.setAttribute("aria-label", isFullscreen ? "Keluar skrin penuh" : "Masuk skrin penuh");
@@ -3150,7 +1558,7 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
 
     async function toggleFullscreen() {
       if (!supportsFullscreen()) {
-        showToast("Fullscreen tidak disokong oleh browser ini.");
+        showToast("Skrin penuh tidak disokong oleh pelayar ini.");
         return;
       }
 
@@ -3161,7 +1569,7 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
           await requestDeckFullscreen();
         }
       } catch (error) {
-        showToast("Fullscreen tidak dapat diaktifkan. Cuba tekan F11.");
+        showToast("Skrin penuh tidak dapat diaktifkan. Cuba tekan F11.");
       } finally {
         updateFullscreenButton();
       }
@@ -3196,6 +1604,7 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
 
     window.addEventListener("keydown", (event) => {
       const tagName = event.target.tagName.toLowerCase();
+      if (event.key === "Escape") setNav(false);
       if (qrDialog?.open || event.target.isContentEditable || event.target.closest("pre, summary")) return;
       if (tagName === "input" || tagName === "textarea" || tagName === "select" || tagName === "button" || tagName === "a") return;
 
@@ -3228,8 +1637,8 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
     }
     if (!supportsFullscreen()) {
       fullscreenBtn.disabled = true;
-      fullscreenBtn.title = "Fullscreen tidak disokong";
-      fullscreenBtn.setAttribute("aria-label", "Fullscreen tidak disokong");
+      fullscreenBtn.title = "Skrin penuh tidak disokong";
+      fullscreenBtn.setAttribute("aria-label", "Skrin penuh tidak disokong");
     }
     updateFullscreenButton();
     render();
