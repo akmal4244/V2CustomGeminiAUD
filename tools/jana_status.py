@@ -90,7 +90,7 @@ blok = f'''<!-- STATUS-UA:MULA (dijana oleh tools/jana_status.py daripada data/s
         <div class="content-card panel pad status-slide">
           <p class="eyeline">Pemantauan · Kedudukan pada {e(DATA["kedudukan_pada"])}</p>
           <h2 class="slide-title small" id="slide-12-title">Status analisis laporan audit universiti awam</h2>
-          <p class="lead">Sebanyak 20 UA diagihkan kepada lima seksyen, iaitu empat UA bagi setiap seksyen. Status disusun daripada {e(DATA["sumber"])}.</p>
+          <p class="lead">20 UA diagihkan kepada lima seksyen, empat UA bagi setiap seksyen.</p>
           <div class="st-overview">
             <ul class="st-summary" aria-label="Ringkasan status 20 UA">{ringkas}</ul>
             <div class="st-bar" role="img" aria-label="Taburan status 20 UA">{bar}</div>
@@ -120,7 +120,7 @@ blok = f'''<!-- STATUS-UA:MULA (dijana oleh tools/jana_status.py daripada data/s
             </div>
           </div>
           <h3 class="block-title">Folder rujukan</h3>
-          <p class="small-note">Semua pautan memerlukan log masuk akaun MyGovUC dan kebenaran folder.</p>
+          <p class="small-note">Sumber status: {e(DATA["sumber"])}. Semua pautan memerlukan log masuk MyGovUC.</p>
           <div class="actions folder-actions" aria-label="Folder kategori Analisis UA">{fl}</div>
         </div>
       </section>

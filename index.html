@@ -195,7 +195,7 @@
     .two-col > div:first-child:not(.panel) { padding-top: 8px; }
     .bonus-prompt-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
     .bonus-prompt-stack .prompt-box { margin-top: 0; display: flex; flex-direction: column; }
-    .bonus-prompt-stack pre { max-height: 230px; font-size: 14px; }
+    .bonus-prompt-stack pre { max-height: 170px; font-size: 14px; }
 
     /* ---------- Slaid 1 dan 11 ---------- */
     .hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .85fr); gap: 44px; align-items: center; padding: 24px 0; }
@@ -462,7 +462,7 @@
               <span class="title-line">Custom Gemini</span>
               <span class="title-line is-compact">untuk Analisis Laporan Audit</span>
             </h1>
-            <p class="subtitle">Aliran kerja ringkas untuk universiti awam dan institusi di bawah Kementerian Pendidikan Tinggi, daripada dokumen pengauditan kepada hasil analisis yang seragam, boleh disemak dan sedia dimasukkan ke templat slaid.</p>
+            <p class="subtitle">Daripada laporan audit kepada analisis yang seragam, boleh disemak dan sedia dimasukkan ke templat slaid.</p>
             <div class="hero-support">
               <div class="pill-row hero-topic-row" aria-label="Topik utama">
                 <span class="pill">Gem V7 · Berperingkat + QA</span>
@@ -515,15 +515,8 @@
         <div class="content-card panel pad objective-slide">
           <p class="eyeline">Tujuan Latihan</p>
           <h2 class="slide-title small" id="slide-2-title">Custom Gemini langkah demi langkah</h2>
-          <p class="subtitle">Slaid ini ialah panduan latihan amali untuk membantu warga UAD membuat analisis laporan audit menggunakan Custom Gemini, daripada membuka pautan hingga hasil analisis sedia dibentangkan.</p>
-          <ol class="number-list">
-            <li>Memahami tujuan latihan: menghasilkan analisis laporan audit yang seragam, boleh disemak dan mudah dibentangkan.</li>
-            <li>Buka Custom Gemini V7 dengan akaun @mohe.gov.my; pilih mod Carbon, Thinking High.</li>
-            <li>Muat naik dokumen sesi semasa bagi entiti yang sama; beberapa tajuk audit boleh dianalisis bersama.</li>
-            <li>Gunakan Prompt Penuh V7 dan taip TERUSKAN pada setiap CHECKPOINT; semak enam bahagian, Lampiran A–C dan Kod Tajuk dalam Bahagian 2A.</li>
-            <li>Sahkan ID penemuan, tujuh kategori, isu berulang, bukti, kelengkapan risiko dan cadangan pengurusan.</li>
-            <li>Pindahkan analisis yang disemak ke templat slaid dan jana rumusan visual dalam sembang Gemini baharu.</li>
-          </ol>
+          <p class="subtitle">Enam langkah, daripada membuka Gem hingga hasil sedia dibentangkan.</p>
+          <ol class="number-list"><li><span>Buka Gem V7 dengan akaun @mohe.gov.my; pilih <b>Carbon</b> dan Thinking <b>High</b>.</span></li><li><span>Muat naik laporan audit bagi <b>satu universiti</b> sahaja.</span></li><li><span>Tampal Prompt Penuh V7; taip <b>TERUSKAN</b> pada setiap CHECKPOINT.</span></li><li><span>Semak 6 bahagian dan Lampiran A–C; Lampiran B mesti semua LULUS.</span></li><li><span>Juruaudit mengesahkan ID, kategori, bukti dan risiko.</span></li><li><span>Pindahkan ke templat slaid dan jana rumusan visual dalam sembang Gemini baharu.</span></li></ol>
         </div>
       </section>
 
@@ -532,10 +525,10 @@
           <div>
             <p class="eyeline">Langkah 1 daripada 8 · Akses Custom Gemini V7</p>
             <h2 class="slide-title small" id="slide-3-title">Buka Custom Gemini V7</h2>
-            <p class="subtitle">Buka Gem “Analisis Penuh - V7 - 7 Kategori” menggunakan akaun e-mel rasmi MyGovUC (@mohe.gov.my). Gem V7 dikongsi dalam organisasi MyGovUC; akaun Gmail peribadi tidak boleh membukanya.</p>
+            <p class="subtitle">Gem “Analisis Penuh - V7 - 7 Kategori” hanya boleh dibuka dengan akaun MyGovUC (@mohe.gov.my), bukan Gmail peribadi.</p>
             <div class="model-requirement" role="note" aria-label="Panduan penggunaan Gem V7">
               <strong>V7</strong>
-              <span>Pilih mod <b>Carbon</b> (atau Neon) dengan Thinking level <b>High</b>. Muat naik laporan satu entiti, hantar Prompt Penuh V7 (slaid 5). Gem menjawab dalam beberapa respons pendek (4 peringkat): pada setiap CHECKPOINT V7, taip <b>TERUSKAN</b> sehingga keluar baris “ANALISIS V7 LENGKAP”. Lampiran B (Semakan QA) mesti semua LULUS.</span>
+              <span>Pilih <b>Carbon</b> (atau Neon) dan Thinking <b>High</b>. Taip <b>TERUSKAN</b> pada setiap CHECKPOINT sehingga keluar “ANALISIS V7 LENGKAP”.</span>
             </div>
             <div class="actions">
               <a class="btn primary" href="https://gemini.google.com/gem/1gVfBexcoz7m6RuwtzZM26kSmME-b7gld?usp=sharing" target="_blank" rel="noopener">
@@ -553,7 +546,7 @@
               <div class="prompt-top">Pautan Custom Gemini V7 (MyGovUC)</div>
               <pre id="gem-link" tabindex="0">https://gemini.google.com/gem/1gVfBexcoz7m6RuwtzZM26kSmME-b7gld?usp=sharing</pre>
             </div>
-            <details class="guidance" id="gem-downloads"><summary>Rujukan / sandaran pilihan • Arahan Gem V7 + arkib V6.1</summary><div class="guidance-body"><p>Arahan V7 ialah satu fail lengkap (menggantikan V6 + tambahan V6.1). Fail V6.1 dikekalkan sebagai arkib.</p><div class="actions"><a class="btn" href="downloads/Arahan_Gem_V7.txt" download>Arahan Gem V7 (.txt)</a><a class="btn" href="downloads/Prompt_Penuh_V7.txt" download>Prompt Penuh V7 (.txt)</a><a class="btn" href="downloads/Markah_Risiko_4x4.pdf" download>Matriks risiko 4×4 (.pdf)</a><a class="btn" href="downloads/Panduan_7_Kategori_Isu_Audit_V6.txt" download>Arkib: Panduan 7 kategori V6 (.txt)</a><a class="btn" href="downloads/Instruction_Gem_Penganalisis_Audit_V6_Kod_Tajuk.txt" download>Arkib: Arahan Gem V6 (.txt)</a><a class="btn" href="downloads/Tambahan_Logik_V6.1.txt" download>Arkib: Tambahan logik V6.1 (.txt)</a></div></div></details>
+            <details class="guidance" id="gem-downloads"><summary>Fail rujukan (pilihan)</summary><div class="guidance-body"><p>Arahan Gem V7 ialah arahan yang digunakan dalam Gem. Fail bertanda “Arkib” untuk rujukan sahaja.</p><div class="actions"><a class="btn" href="downloads/Arahan_Gem_V7.txt" download>Arahan Gem V7 (.txt)</a><a class="btn" href="downloads/Prompt_Penuh_V7.txt" download>Prompt Penuh V7 (.txt)</a><a class="btn" href="downloads/Markah_Risiko_4x4.pdf" download>Arkib: Matriks risiko 4×4 (.pdf)</a><a class="btn" href="downloads/Panduan_7_Kategori_Isu_Audit_V6.txt" download>Arkib: Panduan 7 kategori V6 (.txt)</a><a class="btn" href="downloads/Instruction_Gem_Penganalisis_Audit_V6_Kod_Tajuk.txt" download>Arkib: Arahan Gem V6 (.txt)</a><a class="btn" href="downloads/Tambahan_Logik_V6.1.txt" download>Arkib: Tambahan logik V6.1 (.txt)</a></div></div></details>
           </div>
         </div>
       </section>
@@ -562,24 +555,18 @@
         <div class="content-card panel pad">
           <p class="eyeline">Langkah 2 daripada 8 · Muat Naik Dokumen</p>
           <h2 class="slide-title small" id="slide-4-title">Muat naik dokumen tajuk pengauditan</h2>
-          <p class="lead">Gunakan laporan pengauditan bagi entiti yang sama. Bilangan fail dan tajuk mengikut dokumen sebenar; contoh sintetik V6 turut tersedia untuk latihan.</p>
-          <ol class="number-list">
-            <li>Buka sesi Custom Gemini V7 yang baharu dan muat naik dokumen yang dibenarkan organisasi.</li>
-            <li>Beberapa tajuk bagi satu entiti boleh dianalisis bersama. Asingkan universiti atau institusi yang berbeza.</li>
-            <li>Semak entiti, tempoh, tajuk, halaman, jadual, lampiran, OCR dan pendua. Bilangan fail tidak semestinya bilangan tajuk.</li>
-            <li>Tunggu semua fail selesai dimuat naik. Jika kandungan tidak dapat dibaca, minta salinan jelas dan label hasil DRAF SEBAHAGIAN.</li>
-          </ol>
-          <div class="callout">Prinsip V7: satu entiti, satu set dokumen sesi semasa; Kod Tajuk unik membezakan setiap tajuk pengauditan.</div>
+          <p class="lead">Satu sesi untuk satu universiti. Beberapa tajuk audit universiti yang sama boleh dimuat naik bersama.</p>
+          <ol class="number-list"><li><span>Buka sesi Gem V7 yang baharu.</span></li><li><span>Muat naik semua laporan audit bagi satu universiti sahaja.</span></li><li><span>Tunggu semua fail selesai dimuat naik sebelum menghantar prompt.</span></li><li><span>Fail kabur atau imbasan akan ditanda <b>SEBAHAGIAN</b> atau <b>TIDAK DAPAT DISEMAK</b> dalam Lampiran A. Dapatkan salinan yang lebih jelas.</span></li></ol>
+          <div class="callout">Gem menetapkan Kod Tajuk bagi setiap tajuk audit dan ID penemuan berformat PU[n]-[KOD TAJUK]-[NN].</div>
           <details class="guidance" id="title-code-guide">
-            <summary>Kod Tajuk bermakna • Pemetaan ID Penemuan</summary>
+            <summary>Cara Kod Tajuk dan ID dibina</summary>
             <div class="guidance-body">
-              <p><strong>Tetapkan Kod Tajuk dalam Bahagian 2A — Senarai Pengauditan.</strong> Bina singkatan tema sebenar; tambah singkatan Entiti / PTj jika tema sama. Utamakan singkatan rasmi, huruf besar dan sempang jika perlu.</p>
-              <p><strong>Kod mesti unik dan kekal.</strong> Gunakan kod sama dalam Bahagian 2B, 3, 4, 5 dan 6. Elakkan kod nombor generik seperti TA-01 jika kod bermakna boleh dibentuk. Kod Tajuk berbeza daripada kategori K1–K7.</p>
-              <p><strong>Format: PU[n]-[KOD TAJUK]-[NN].</strong> Nilai n ialah nombor turutan tajuk pengauditan dalam Bahagian 2A (tajuk pertama PU1, tajuk kedua PU2 dan seterusnya) supaya setiap penemuan mudah dirujuk kepada tajuknya. Gunakan dua digit bagi nombor turutan penemuan dalam tajuk tersebut. Kod dalam ID mesti sama tepat dengan Kod Tajuk Bahagian 2A.</p>
-              <p><strong>Contoh kaedah sahaja:</strong> Pengurusan Kenderaan → PKEND → PU3-PKEND-01. Bagi dua tajuk Pengurusan Pentadbiran dan Kewangan: PPK-PKU → PU1-PPK-PKU-01 dan PPK-FKTM → PU2-PPK-FKTM-01. Contoh bukan dapatan audit sebenar.</p>
+              <p><strong>Kod Tajuk:</strong> singkatan tema 2–6 huruf besar, contoh Pengurusan Kenderaan Sewaan → SWA. Jika tema sama, tambah PTj: PPK-PKU, PPK-FKTM.</p>
+              <p><strong>ID penemuan:</strong> PU[n]-[KOD TAJUK]-[NN]. n = turutan tajuk dalam Bahagian 2A; NN = 01, 02 dan seterusnya. Contoh: PU2-SWA-01.</p>
+              <p><strong>Kekal:</strong> Kod Tajuk dan ID tidak berubah dalam semua bahagian. Kod Tajuk bukan kategori K1–K7.</p>
             </div>
           </details>
-          <div class="actions"><a class="btn" href="downloads/Contoh_Latihan_Sintetik_V6.md" download>Muat turun contoh latihan sintetik V6</a></div>
+          <div class="actions"><a class="btn" href="downloads/Contoh_Latihan_Sintetik_V6.md" download>Contoh latihan sintetik (.md)</a></div>
         </div>
       </section>
 
@@ -587,7 +574,7 @@
         <div class="content-card panel pad prompt-slide">
           <p class="eyeline">Langkah 3 daripada 8 · Prompt Standard</p>
           <h2 class="slide-title small" id="slide-5-title">Prompt penuh untuk semua peserta</h2>
-          <p class="lead">Selepas semua dokumen dimuat naik, salin prompt ini, tampal di Custom Gemini V7 dan tekan Enter. Prompt ini ringkas kerana semua peraturan telah dimasukkan dalam Gem. Pada setiap CHECKPOINT V7, taip TERUSKAN.</p>
+          <p class="lead">Tampal prompt ini selepas semua fail dimuat naik, kemudian tekan Enter. Taip TERUSKAN pada setiap CHECKPOINT.</p>
           <div class="prompt-box">
             <div class="prompt-top">
               <span>Pratonton Prompt Penuh V7</span>
@@ -599,7 +586,7 @@ Ikut aliran berperingkat V7 dalam respons pendek (saya akan menaip TERUSKAN pada
 
 Jangan ringkaskan, gabungkan atau gugurkan penemuan untuk memendekkan jawapan. Jika ruang tidak cukup, berhenti di sempadan baris jadual dan paparkan CHECKPOINT V7 supaya saya boleh menaip TERUSKAN.</pre>
           </div>
-          <div class="callout">Semua peserta menggunakan prompt yang sama supaya hasil analisis lebih seragam.</div>
+          <div class="callout">Semua peserta menggunakan prompt yang sama supaya hasil seragam.</div>
         </div>
       </section>
 
@@ -607,11 +594,11 @@ Jangan ringkaskan, gabungkan atau gugurkan penemuan untuk memendekkan jawapan. J
         <div class="content-card panel pad">
           <p class="eyeline">Langkah 4 daripada 8 · Semak Struktur Hasil</p>
           <h2 class="slide-title small" id="slide-6-title">Semak hasil: 6 bahagian + Lampiran A–C</h2>
-          <p class="lead">Hasil analisis Custom Gemini mesti disediakan dalam format yang sama supaya mudah dimasukkan ke dalam slaid.</p>
-          <ol class="number-list" id="report-structure"><li><span>Tajuk Analisis + <b>Lampiran A</b> Inventori Liputan (DISEMAK / SEBAHAGIAN / TIDAK DAPAT DISEMAK) — Peringkat 1</span></li><li>Ringkasan Eksekutif — 2A Senarai Pengauditan dan Kod Tajuk (Peringkat 1); 2B Ringkasan Prestasi dan 2C Naratif (Peringkat 4)</li><li>Analisis Mengikut Tajuk dan Daftar Penemuan Utama — Peringkat 2, kelompok maksimum 12 ID (satu-satunya tempat ID diwujudkan)</li><li>Isu Audit Berulang (4A, ≥2 Kod Tajuk) dan Trend / Isu Kronik (4B) — Peringkat 3</li><li>7 Kategori dan Tahap Risiko — 5A jadual ringkas satu baris setiap ID, 5B justifikasi, 5C K5/K6/K7, 5D/5E kiraan</li><li><span>Rumusan, Tahap Risiko Keseluruhan, Konsistensi Penarafan dan Fokus Pengurusan + <b>Lampiran B</b> Semakan QA dan <b>Lampiran C</b> Batasan — Peringkat 4</span></li></ol>
-          <div class="callout">Analisis hanya lengkap apabila keluar baris “ANALISIS V7 LENGKAP — N = …”. Lampiran B mesti semua LULUS (ID B3 = B5, R = L × I, jumlah kategori dan risiko = N). Jika ada GAGAL, minta Gem membetulkannya sebelum dipindahkan ke slaid.</div>
-          <details class="guidance" id="logic-v61"><summary>Logik V7 • kategori dua peringkat, rubrik L/I, tahap keseluruhan</summary><div class="guidance-body"><ul><li><strong>Logik kategori dua peringkat (5A, Kod Ujian):</strong> Peringkat A (sifat isu) — A1 K7 → A2 K2 → A3 K5 → A4 K6, berhenti pada padanan pertama; Peringkat B (punca akar) — B1 K4, B2 K3, B3 K1 berdasarkan Pendapat Audit, kemudian Syor Audit, kemudian maklum balas Auditi. Tiada K8: status kelapan ialah “Belum dapat dikelaskan”. Jangan teka kategori berdasarkan kesan, nilai atau tajuk. L dan I merujuk rubrik bertulis.</li><li><strong>4B Trend dan isu kronik:</strong> jika laporan meliputi lebih daripada satu tahun, bandingkan setiap tahun dan tandakan isu berulang merentas tahun sebagai isu kronik.</li><li><strong>5C Semakan K5/K6/K7:</strong> jadual keputusan bagi setiap penemuan berpotensi pembaziran, pemborosan atau ketirisan.</li><li><strong>6B Konsistensi penarafan:</strong> tajuk berpenarafan “Baik” dengan ≥2 isu Tinggi atau K6/K7 ditanda “Perlu perhatian”, tanpa mengubah penarafan rasmi.</li><li><strong>Tahap keseluruhan:</strong> KRITIKAL jika ada Kritikal; TINGGI jika Tinggi ≥ 33.3%; SEDERHANA jika Tinggi 10%–33.3% atau ada isu kronik; RENDAH jika selainnya.</li></ul></div></details>
-          <details class="guidance" id="category-guide"><summary>Baca definisi tujuh kategori • K1 → K7</summary><div class="guidance-body"><dl class="category-definitions"><dt>K1 — Tadbir Urus</dt><dd>Kelemahan struktur tadbir urus, dasar, SOP, penyelarasan, pemantauan atau akauntabiliti. Bezakan kawalan tidak memadai (K1) daripada tanggungjawab jelas yang tidak dilaksanakan (K4).</dd><dt>K2 — Tiada Mandat</dt><dd>Ketiadaan, ketidakjelasan atau ketidakcukupan kuasa, mandat, kelulusan, surat lantikan atau perwakilan kuasa rasmi. Sokong pengelasan dengan bukti; dokumen tidak dikemukakan tidak semestinya membuktikan kuasa tiada.</dd><dt>K3 — Kesilapan / Isu Teknikal</dt><dd>Kesilapan rekod, data, dokumen, sistem, pengiraan atau proses teknikal. Jangan menganggap setiap ralat sebagai kecuaian.</dd><dt>K4 — Kecuaian</dt><dd>Tugas atau kawalan yang jelas tidak dilaksanakan dengan teliti, lewat, tidak disemak atau tiada tindakan susulan. Nyatakan kewajipan dan bukti kegagalan.</dd><dt>K5 — Pembaziran</dt><dd>Wang, aset, masa atau sumber digunakan tetapi manfaat sepatutnya tidak diperoleh atau sumber menjadi sia-sia. Gunakan bukti penggunaan dan manfaat.</dd><dt>K6 — Pemborosan</dt><dd>Kos, kuantiti atau penggunaan sumber berlebihan berbanding keperluan munasabah walaupun masih berguna. Amaun besar sahaja tidak membuktikan pemborosan.</dd><dt>K7 — Penyelewengan / Ketirisan</dt><dd>Bukti atau petunjuk risiko salah guna, manipulasi, transaksi meragukan atau ketirisan. Gunakan bahasa berhati-hati dan nyatakan keperluan semakan lanjut; jangan membuat tuduhan muktamad tanpa bukti jelas.</dd></dl><p><strong>Satu kategori utama bagi setiap ID.</strong> Kategori dan tahap risiko ialah dua dimensi berbeza. “Belum dapat dikelaskan — bukti tidak mencukupi” ialah status, bukan K8.</p></div></details>
+          <p class="lead">Hasil lengkap mempunyai 6 bahagian dan 3 lampiran, dijana dalam 4 peringkat.</p>
+          <ol class="number-list" id="report-structure"><li><span><b>Bahagian 1</b> Tajuk Analisis + <b>Lampiran A</b> Inventori Liputan — Peringkat 1</span></li><li><span><b>Bahagian 2</b> Ringkasan Eksekutif: 2A Kod Tajuk (Peringkat 1); 2B Prestasi dan 2C Naratif (Peringkat 4)</span></li><li><span><b>Bahagian 3</b> Daftar Penemuan Utama — Peringkat 2, maksimum 12 ID setiap respons</span></li><li><span><b>Bahagian 4</b> Isu Berulang (≥2 Kod Tajuk) dan Isu Kronik — Peringkat 3</span></li><li><span><b>Bahagian 5</b> 7 Kategori dan Tahap Risiko (5A–5E) — Peringkat 3</span></li><li><span><b>Bahagian 6</b> Rumusan dan Fokus Pengurusan + <b>Lampiran B</b> Semakan QA dan <b>Lampiran C</b> Batasan — Peringkat 4</span></li></ol>
+          <div class="callout">Analisis lengkap apabila keluar “ANALISIS V7 LENGKAP — N = …” dan Lampiran B semua LULUS. Jika ada GAGAL, minta Gem membetulkannya dahulu.</div>
+          <details class="guidance" id="logic-v61"><summary>Logik pengelasan kategori V7</summary><div class="guidance-body"><ul><li><strong>Ujian A (sifat isu):</strong> A1 K7 → A2 K2 → A3 K5 → A4 K6; berhenti pada padanan pertama.</li><li><strong>Ujian B (punca akar):</strong> B1 K4, B2 K3, B3 K1, berdasarkan Pendapat Audit, kemudian Syor Audit, kemudian maklum balas Auditi.</li><li><strong>Tiada K8:</strong> jika bukti tidak cukup, status ialah “Belum dapat dikelaskan”.</li><li><strong>Isu kronik (4B):</strong> isu berulang yang melibatkan lebih daripada satu tahun.</li><li><strong>Konsistensi penarafan (6B):</strong> tajuk “Baik” dengan ≥2 isu Tinggi/Kritikal atau K6/K7 ditanda “Perlu perhatian”.</li></ul></div></details>
+          <details class="guidance" id="category-guide"><summary>Definisi tujuh kategori (K1–K7)</summary><div class="guidance-body"><dl class="category-definitions"><dt>K1 — Tadbir Urus</dt><dd>Dasar, SOP, peranan, penyelarasan atau pemantauan tidak wujud atau tidak memadai.</dd><dt>K2 — Tiada Mandat</dt><dd>Tindakan tanpa kuasa, lantikan atau kelulusan yang sah, dan dokumen menyebut isu kuasa itu.</dd><dt>K3 — Kesilapan / Isu Teknikal</dt><dd>Punca daripada sistem, data, rekod, pengiraan, peralatan atau kualiti binaan.</dd><dt>K4 — Kecuaian</dt><dd>Peraturan jelas, tetapi pegawai tidak menyemak, lewat atau tidak membuat susulan.</dd><dt>K5 — Pembaziran</dt><dd>Sumber sudah dibelanjakan tetapi manfaat tidak diperoleh, contoh aset tidak digunakan.</dd><dt>K6 — Pemborosan</dt><dd>Kos, kuantiti atau bayaran melebihi keperluan munasabah. Amaun besar sahaja bukan K6.</dd><dt>K7 — Penyelewengan / Ketirisan</dt><dd>Petunjuk risiko ketirisan (contoh kutipan tidak dapat disahkan). Bahasa berhati-hati, bukan tuduhan.</dd></dl><p><strong>Satu kategori utama bagi setiap ID.</strong> Kategori dan tahap risiko ialah dua perkara berbeza.</p></div></details>
         </div>
       </section>
 
@@ -619,7 +606,7 @@ Jangan ringkaskan, gabungkan atau gugurkan penemuan untuk memendekkan jawapan. J
         <div class="content-card panel pad">
           <p class="eyeline">Langkah 5 daripada 8 · Pecahkan Maklumat</p>
           <h2 class="slide-title small" id="slide-7-title">Tanya Custom Gemini untuk memecahkan maklumat</h2>
-          <p class="subtitle">Selepas analisis disediakan, gunakan Bonus 1–9 dalam Gem V7 untuk petikan atau semakan susulan. Bonus 10 digunakan dalam sembang Gemini baharu selepas semakan juruaudit.</p>
+          <p class="subtitle">Bonus 1–9: guna dalam Gem V7 selepas analisis siap. Bonus 10: guna dalam sembang Gemini baharu selepas semakan juruaudit.</p>
           <div class="bonus-prompt-stack">
             <div class="prompt-box">
               <div class="prompt-top">
@@ -726,22 +713,10 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         <div class="content-card panel pad">
           <p class="eyeline">Langkah 6 daripada 8 · Semakan Juruaudit</p>
           <h2 class="slide-title small" id="slide-8-title">Juruaudit menyemak semula hasil analisis</h2>
-          <p class="lead">Hasil Custom Gemini ialah draf bantuan. Juruaudit tetap perlu membuat semakan dengan dokumen sumber yang dirujuk dalam hasil Gemini.</p>
-          <ul class="list" id="auditor-checklist">
-            <li>Bandingkan setiap ID Penemuan dengan dokumen asal dan semak halaman, seksyen atau perenggan sokongan.</li>
-            <li>Pastikan Kod Tajuk dalam ID sama dengan Bahagian 2A; set ID Bahagian 3 = Bahagian 5, termasuk isu Rendah dan belum lengkap.</li>
-            <li>Sahkan kategori K1–K7 dan bukti L/I. R = L × I: Rendah 1–4, Sederhana 5–8, Tinggi 9–12, Kritikal 13–16.</li>
-            <li>Semak N_sah + N_belum = N. Jika belum lengkap, kekalkan L/I yang tersedia dan status SEPARA — BELUM LENGKAP.</li>
-            <li>Pastikan cadangan pengurusan merujuk ID yang sama dan tidak melebihi bukti; kemaskan bahasa audit sebelum dibentangkan.</li>
-          </ul>
-          <div class="callout">Bahan yang dibentangkan mestilah hasil yang telah disemak oleh juruaudit, bukan sekadar hasil AI.</div>
-          <details class="guidance" id="risk-guide"><summary>Rujukan pantas • Risiko 4×4 dan data belum lengkap</summary><div class="guidance-body" id="risk-rules"><p><strong>R = L × I.</strong> L dan I integer 1–4. L: Jarang, Mungkin, Berkemungkinan, Kerap. I: Kecil, Sederhana, Besar, Bencana.</p>
-<p><strong>Rendah 1–4; Sederhana 5–8; Tinggi 9–12; Kritikal 13–16.</strong> Skor 4 ialah Rendah. Skor hanya dikira apabila kedua-dua komponen mempunyai asas bukti.</p>
-<p><strong>Komponen separa dikekalkan.</strong> Jika hanya L berasas, kekalkan L dan tandakan I, R serta tahap “Belum dapat ditentukan”. Gunakan prinsip yang sama jika hanya I berasas.</p>
-<p><strong>N = semua ID B3 = semua penemuan B5.</strong> N_sah ialah ID dengan L dan I lengkap; N_belum ialah ID belum lengkap. N_sah + N_belum = N.</p>
-<p><strong>Jika N_belum &gt; 0:</strong> statistik risiko subset menggunakan N_sah sebagai penyebut dan dilabel SEPARA. Jangan ubah N atau menganggap subset mewakili semua penemuan. Gunakan “STATUS PENILAIAN RISIKO KESELURUHAN: SEPARA — BELUM LENGKAP”. Jika N_sah = 0, peratus/purata subset tidak dapat dikira.</p>
-<p><strong>Jika N_belum = 0:</strong> tentukan risiko keseluruhan melalui keseluruhan bukti: isu Tinggi/Kritikal, risiko tertinggi, isu berulang, impak kewangan, pematuhan, tadbir urus, operasi dan keberkesanan kawalan. Keputusan tidak semestinya purata matematik. Jika N = 0, jangan menyimpulkan Rendah secara automatik.</p>
-<p><strong>Liputan kategori:</strong> K1 + K2 + K3 + K4 + K5 + K6 + K7 + Belum dapat dikelaskan = N. Kesepadanan ID lengkap tidak bermaksud penilaian risiko lengkap.</p></div></details>
+          <p class="lead">Hasil Gem ialah draf. Juruaudit mesti menyemaknya dengan dokumen sumber.</p>
+          <ul class="list" id="auditor-checklist"><li>Semak setiap ID dengan halaman dan perenggan laporan asal.</li><li>Kod Tajuk dalam ID sama dengan Bahagian 2A; ID Bahagian 3 = Bahagian 5.</li><li>Kategori K1–K7 dan nilai L/I disokong bukti; R = L × I.</li><li>N_sah + N_belum = N. Jika belum lengkap, status SEPARA — BELUM LENGKAP.</li><li>Cadangan pengurusan merujuk ID yang sama dan tidak melebihi bukti.</li></ul>
+          <div class="callout">Hanya hasil yang telah disemak juruaudit boleh dibentangkan.</div>
+          <details class="guidance" id="risk-guide"><summary>Rubrik risiko V7 (L, I dan tahap keseluruhan)</summary><div class="guidance-body" id="risk-rules"><p><strong>R = L × I.</strong> Rendah 1–4; Sederhana 5–8; Tinggi 9–12; Kritikal 13–16.</p><p><strong>L (kemungkinan):</strong> 1 kes terpencil; 2 satu lokasi/PTj atau ≤3 transaksi; 3 beberapa lokasi/PTj atau berulang; 4 sistemik (≥20 transaksi/lokasi atau seluruh populasi).</p><p><strong>I (impak):</strong> 1 kekemasan sahaja; 2 kesan terhad atau amaun tidak dinyatakan; 3 amaun terjejas ≥RM100,000, keselamatan atau integriti hasil; 4 kehilangan besar, kecederaan serius atau pelanggaran undang-undang yang disahkan.</p><p><strong>Amaun bagi I</strong> ialah amaun yang terjejas, bukan nilai keseluruhan kontrak.</p><p><strong>Satu komponen sahaja berasas:</strong> kekalkan komponen itu; komponen lain, R dan tahap = “Belum dapat ditentukan”.</p><p><strong>Tahap keseluruhan (jika N_belum = 0):</strong> KRITIKAL jika ada Kritikal; TINGGI jika Tinggi ≥ 33.3%; SEDERHANA jika Tinggi 10%–33.3% atau ada isu kronik; RENDAH jika Tinggi &lt; 10% dan tiada isu kronik.</p><p><strong>Jika N_belum &gt; 0:</strong> “STATUS PENILAIAN RISIKO KESELURUHAN: SEPARA — BELUM LENGKAP”; jangan nyatakan tahap muktamad.</p></div></details>
         </div>
       </section>
 
@@ -749,22 +724,16 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         <div class="content-card panel pad template-slide">
           <p class="eyeline">Langkah 7 daripada 8 · Templat Slaid Seragam</p>
           <h2 class="slide-title small" id="slide-9-title">Masukkan hasil analisis ke templat slaid</h2>
-          <p class="subtitle">Pindahkan hasil analisis yang telah disemak ke templat slaid supaya semua pembentangan juruaudit kelihatan seragam.</p>
-          <ul class="list">
-            <li>Tajuk Analisis dan Ringkasan Eksekutif menjadi slaid pembuka serta ringkasan utama.</li>
-            <li>Bahagian 3 membekalkan penemuan utama; Bahagian 4 membekalkan isu berulang. Kekalkan Kod Tajuk dan ID penemuan.</li>
-            <li>Bahagian 5 membekalkan tujuh kategori dan risiko 4×4; paparkan N, N_sah, N_belum serta status kelengkapan.</li>
-            <li>Bahagian 6 membekalkan rumusan dan fokus pengurusan berdasarkan ID serta bukti yang sama.</li>
-            <li>Gunakan Bonus 10 dalam sembang Gemini baharu untuk menyusun isi; juruaudit menyemak slaid sebelum digunakan.</li>
-          </ul>
+          <p class="subtitle">Pindahkan hasil yang telah disemak ke templat supaya semua pembentangan seragam.</p>
+          <ul class="list"><li><b>Bahagian 1–2</b> → slaid pembuka dan ringkasan.</li><li><b>Bahagian 3–4</b> → penemuan utama dan isu berulang.</li><li><b>Bahagian 5</b> → tujuh kategori dan risiko 4×4 (papar N, N_sah, N_belum).</li><li><b>Bahagian 6</b> → rumusan dan fokus pengurusan.</li><li>Bonus 10 dalam sembang Gemini baharu membantu menyusun isi slaid.</li></ul>
           <div class="actions" aria-label="Muat turun templat slaid">
             <a class="btn primary" href="https://docs.google.com/presentation/d/1qAY56GkkvYxQsKS5fhZaSlzfs1uqvOBn/edit?usp=sharing&amp;ouid=105726279532383248637&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
-              Muat Turun Templat
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14 21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+              Buka templat slaid
             </a>
           </div>
-          <div class="callout">Templat asal ialah rujukan susun atur. Gantikan data contoh dan sesuaikan kategori kepada K1–K7 V7, Kod Tajuk serta julat risiko di slaid 8. Kekalkan status SEPARA — BELUM LENGKAP jika berkenaan.</div>
-          <details class="guidance"><summary>Bahan tambahan V7 • Fokus pengurusan</summary><div class="guidance-body"><p>Gunakan jadual ini sebagai bahan sokongan bagi isi Bahagian 6.</p><a class="btn" href="downloads/Templat_Fokus_Pengurusan_V6.md" download>Muat turun templat fokus pengurusan V6 (.md)</a></div></details>
+          <div class="callout">Templat asal ialah rujukan susun atur. Gantikan data contoh dan guna K1–K7 V7, Kod Tajuk serta julat risiko di slaid 8.</div>
+          <details class="guidance"><summary>Templat fokus pengurusan (pilihan)</summary><div class="guidance-body"><p>Jadual sokongan bagi Bahagian 6.</p><a class="btn" href="downloads/Templat_Fokus_Pengurusan_V6.md" download>Muat turun templat fokus pengurusan V6 (.md)</a></div></details>
         </div>
       </section>
 
@@ -772,15 +741,9 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         <div class="content-card panel pad">
           <p class="eyeline">Langkah 8 daripada 8 · Rumusan Visual</p>
           <h2 class="slide-title small" id="slide-10-title">Buat rumusan visual menggunakan Gemini Image</h2>
-          <p class="lead">Gunakan prompt berformat JSON ini bersama analisis yang telah disemak dalam sembang Gemini baharu dengan penjanaan imej. Langkah ini dilakukan selepas analisis Gem V7 selesai.</p>
-          <ol class="number-list">
-            <li>Sediakan analisis V7 yang disemak, termasuk Kod Tajuk, ID, tujuh kategori, N, N_sah, N_belum dan fokus pengurusan.</li>
-            <li>Salin prompt JSON di bawah. Buka sembang Gemini baharu dan pilih penjanaan imej yang tersedia pada akaun.</li>
-            <li>Tampal prompt JSON bersama analisis yang disemak, kemudian minta satu imej rumusan 16:9.</li>
-            <li>Semak semula teks, angka, ID dan status risiko dalam imej sebelum memasukkannya ke slaid.</li>
-            <li>Pastikan saiz teks jelas untuk pengurusan dan ejaan Bahasa Melayu Malaysia baku. Jika teks imej AI tersalah eja, jana semula atau hasilkan rumusan melalui templat HTML/slaid dengan data yang sama.</li>
-          </ol>
-          <p class="small-note">Prompt JSON 6.2 serasi dengan hasil Gem V7. Sebutan “V6” dalam prompt merujuk struktur analisis yang sama, jadi prompt boleh digunakan tanpa pindaan.</p>
+          <p class="lead">Langkah pilihan selepas analisis disemak: jana satu imej rumusan 16:9.</p>
+          <ol class="number-list"><li><span>Buka sembang Gemini baharu yang boleh menjana imej.</span></li><li><span>Salin prompt JSON di bawah; tampal bersama analisis V7 yang disemak.</span></li><li><span>Minta satu imej rumusan 16:9.</span></li><li><span>Semak teks, angka, ID dan status risiko dalam imej.</span></li><li><span>Jika ejaan dalam imej salah, jana semula atau guna templat slaid.</span></li></ol>
+          <p class="small-note">Prompt JSON 6.2 serasi dengan hasil Gem V7 dan boleh digunakan tanpa pindaan.</p>
           <div class="prompt-box">
             <div class="prompt-top">
               <span>Prompt JSON 6.2 · Gem V7 · Kod Tajuk · Bacaan Pengurusan</span>
@@ -1156,14 +1119,8 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
           <div>
             <p class="eyeline">Senarai Semak Akhir</p>
             <h2 class="slide-title small" id="slide-11-title">Pastikan peserta boleh melaksanakannya sendiri</h2>
-            <p class="subtitle">Sebelum sesi tamat, pastikan peserta bukan sekadar melihat demonstrasi, tetapi boleh mengulang keseluruhan aliran kerja secara kendiri.</p>
-            <ul class="list">
-            <li>Buka Custom Gemini V7 dengan akaun @mohe.gov.my; pilih Carbon, Thinking High.</li>
-            <li>Muat naik dokumen entiti yang sama, salin Prompt Penuh V7, taip TERUSKAN pada setiap CHECKPOINT dan pastikan Lampiran B semua LULUS.</li>
-            <li>Sahkan Kod Tajuk, padanan ID Bahagian 3/5, tujuh kategori dan rujukan bukti.</li>
-            <li>Semak risiko 4×4, N_sah + N_belum = N dan cadangan pengurusan; kekalkan status SEPARA jika belum lengkap.</li>
-            <li>Pindahkan analisis yang disemak ke templat slaid dan jana rumusan visual dalam sembang Gemini baharu.</li>
-          </ul>
+            <p class="subtitle">Peserta perlu boleh mengulang aliran kerja ini sendiri.</p>
+            <ul class="list"><li>Buka Gem V7 (Carbon, Thinking High).</li><li>Muat naik laporan satu universiti dan tampal Prompt Penuh V7.</li><li>Taip TERUSKAN sehingga “ANALISIS V7 LENGKAP”; Lampiran B semua LULUS.</li><li>Sahkan Kod Tajuk, ID, kategori, bukti dan risiko.</li><li>Pindahkan ke templat slaid dan jana rumusan visual.</li></ul>
             <div class="actions">
               <a class="btn primary" href="https://gemini.google.com/gem/1gVfBexcoz7m6RuwtzZM26kSmME-b7gld?usp=sharing" target="_blank" rel="noopener">
                 <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>
@@ -1196,7 +1153,7 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         <div class="content-card panel pad status-slide">
           <p class="eyeline">Pemantauan · Kedudukan pada 3 Disember 2026</p>
           <h2 class="slide-title small" id="slide-12-title">Status analisis laporan audit universiti awam</h2>
-          <p class="lead">Sebanyak 20 UA diagihkan kepada lima seksyen, iaitu empat UA bagi setiap seksyen. Status disusun daripada e-mel UAD, Laporan Kemajuan Kerja Bil. 5/2026, folder pasukan seksyen, folder laporan PA dan kumpulan WhatsApp UAD.</p>
+          <p class="lead">20 UA diagihkan kepada lima seksyen, empat UA bagi setiap seksyen.</p>
           <div class="st-overview">
             <ul class="st-summary" aria-label="Ringkasan status 20 UA"><li class="st-sum st-ok"><b>2</b><span>Selesai</span></li><li class="st-sum st-info"><b>5</b><span>Slaid dikemukakan</span></li><li class="st-sum st-warn"><b>8</b><span>Draf analisis</span></li><li class="st-sum st-idle"><b>5</b><span>Belum bermula</span></li></ul>
             <div class="st-bar" role="img" aria-label="Taburan status 20 UA"><span class="st-ok" style="width:10.00%"></span><span class="st-info" style="width:25.00%"></span><span class="st-warn" style="width:40.00%"></span><span class="st-idle" style="width:25.00%"></span></div>
@@ -1226,7 +1183,7 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
             </div>
           </div>
           <h3 class="block-title">Folder rujukan</h3>
-          <p class="small-note">Semua pautan memerlukan log masuk akaun MyGovUC dan kebenaran folder.</p>
+          <p class="small-note">Sumber status: e-mel UAD, Laporan Kemajuan Kerja Bil. 5/2026, folder pasukan seksyen, folder laporan PA dan kumpulan WhatsApp UAD. Semua pautan memerlukan log masuk MyGovUC.</p>
           <div class="actions folder-actions" aria-label="Folder kategori Analisis UA"><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/1.%20Rujukan%20dan%20Panduan" target="_blank" rel="noopener">1. Rujukan dan Panduan</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/2.%20Analisis%20Custom%20Gemini%20%28Akmal%29" target="_blank" rel="noopener">2. Analisis AI (Akmal)</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/3.%20Analisis%20Pasukan%20Seksyen" target="_blank" rel="noopener">3. Analisis Pasukan Seksyen</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/4.%20Slaid%20Pembentangan%20JKA" target="_blank" rel="noopener">4. Slaid Pembentangan JKA</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/3.%20Akmal%20Analisis%20UA/5.%20Analisis%20Perolehan%20UA" target="_blank" rel="noopener">5. Analisis Perolehan UA</a><a class="btn" href="https://mohegovmy-my.sharepoint.com/personal/nurakmal_mohe_gov_my/_layouts/15/onedrive.aspx?id=/personal/nurakmal_mohe_gov_my/Documents/5.%20Akmal%20Dokumen%20Kerja/13.%20Pemantauan%20Kerja%20Encik%20Hazree" target="_blank" rel="noopener">Hasil kerja En. Hazree</a></div>
         </div>
       </section>
@@ -1235,12 +1192,12 @@ Cadangan pengurusan mengikut isu serta bukti, merujuk ID yang sama; tiada bilang
         <div class="content-card panel pad">
           <p class="eyeline">Pemantauan · Mekanisme kemas kini</p>
           <h2 class="slide-title small" id="slide-13-title">Cara melaporkan kemajuan analisis UA</h2>
-          <p class="lead">Laman ini ialah rujukan bersama bagi status analisis 20 UA. Status di slaid 12 dikemas kini melalui empat langkah ini supaya setiap perubahan mempunyai bukti dan direkodkan.</p>
+          <p class="lead">Empat langkah supaya status di slaid 12 sentiasa terkini dan berasaskan bukti.</p>
           <ol class="steps">
-            <li class="step"><h3>Simpan hasil kerja</h3><p>Simpan slaid atau hasil analisis terkini dalam folder UA masing-masing. Namakan fail mengikut format <b>SEKSYEN - UA - perihal</b>.</p><span class="who">Pasukan seksyen</span></li>
-            <li class="step"><h3>Hantar e-mel kemas kini</h3><p>Hantar satu e-mel bagi setiap UA kepada Penyelaras. Tajuk e-mel mesti bermula dengan <b>[STATUS UA]</b> dan menggunakan templat di bawah.</p><span class="who">Pasukan seksyen</span></li>
-            <li class="step"><h3>Semak dan kemas kini laman</h3><p>Setiap Jumaat, Penyelaras menyemak e-mel, folder dan Laporan Kemajuan Kerja, kemudian mengemas kini status dan log dengan bantuan Claude (AI).</p><span class="who">Penyelaras (UAD)</span></li>
-            <li class="step"><h3>Rujuk status terkini</h3><p>Semua warga UAD merujuk slaid 12 untuk kedudukan terkini, tindakan seterusnya dan pautan hasil setiap UA.</p><span class="who">Semua warga UAD</span></li>
+            <li class="step"><h3>Simpan hasil kerja</h3><p>Simpan slaid atau hasil analisis dalam folder UA. Nama fail: <b>SEKSYEN - UA - perihal</b>.</p><span class="who">Pasukan seksyen</span></li>
+            <li class="step"><h3>Hantar e-mel kemas kini</h3><p>Satu e-mel bagi setiap UA kepada Penyelaras. Tajuk bermula <b>[STATUS UA]</b>.</p><span class="who">Pasukan seksyen</span></li>
+            <li class="step"><h3>Semak dan kemas kini</h3><p>Setiap Jumaat, Penyelaras menyemak bukti dan mengemas kini status dengan bantuan Claude (AI).</p><span class="who">Penyelaras (UAD)</span></li>
+            <li class="step"><h3>Rujuk status terkini</h3><p>Semua warga UAD merujuk slaid 12 untuk kedudukan dan tindakan seterusnya.</p><span class="who">Semua warga UAD</span></li>
           </ol>
           <div class="mech-grid">
             <div>
@@ -1259,7 +1216,7 @@ Isu atau halangan: (jika ada)</pre>
                 <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nurakmal%40mohe.gov.my&amp;su=%5BSTATUS%20UA%5D%20Seksyen%20%E2%80%93%20UA%20%E2%80%93%20Status%20terkini&amp;body=Seksyen%3A%20%28SAK%201%20/%20SAK%202%20/%20SAP%201%20/%20SAP%202%20/%20SP%29%0AUA%3A%0AStatus%20terkini%3A%20%28Belum%20bermula%20/%20Draf%20analisis%20/%20Slaid%20dikemukakan%20/%20Selesai%29%0APautan%20hasil%3A%20%28pautan%20fail%20atau%20folder%20OneDrive%29%0ATindakan%20seterusnya%3A%0ATarikh%20sasaran%3A%0AIsu%20atau%20halangan%3A%20%28jika%20ada%29%0A" target="_blank" rel="noopener">Tulis e-mel di Gmail</a>
                 <a class="btn" href="#12">Lihat status terkini</a>
               </div>
-              <p class="small-note">Butang Gmail membuka e-mel baharu yang telah diisi templat. Pastikan anda log masuk dengan akaun @mohe.gov.my.</p>
+              <p class="small-note">Butang Gmail membuka e-mel baharu berisi templat. Log masuk dengan akaun @mohe.gov.my.</p>
             </div>
             <div>
               <h3 class="block-title">Bukti bagi setiap status</h3>
@@ -1278,16 +1235,7 @@ Isu atau halangan: (jika ada)</pre>
           </div>
           <details class="guidance">
             <summary>Untuk Penyelaras: arahan kemas kini kepada Claude</summary>
-            <div class="guidance-body">
-              <p>Taip arahan <b>/kemas-kini-status-ua</b> dalam Claude Code. Claude akan:</p>
-              <ul>
-                <li>mencari e-mel bertajuk [STATUS UA] dalam peti mel nurakmal@mohe.gov.my sejak kemas kini terakhir;</li>
-                <li>menyemak folder Analisis UA, folder LAPORAN UA dan Laporan Kemajuan Kerja seksyen;</li>
-                <li>mengemas kini data status, tarikh kedudukan dan log kemas kini;</li>
-                <li>menguji laman, menerbitkannya dan melaporkan senarai perubahan kepada Penyelaras.</li>
-              </ul>
-              <p>Status hanya dinaikkan apabila buktinya ditemui. Maklumat yang belum dapat disahkan dilaporkan kepada Penyelaras dan tidak dipaparkan.</p>
-            </div>
+            <div class="guidance-body"><p>Taip <b>/kemas-kini-status-ua</b> dalam Claude Code. Claude akan:</p><ul><li>mencari e-mel [STATUS UA] sejak kemas kini terakhir;</li><li>menyemak folder Analisis UA, folder LAPORAN UA dan Laporan Kemajuan Kerja;</li><li>mengemas kini status, tarikh kedudukan dan log;</li><li>menguji dan menerbitkan laman, kemudian melaporkan perubahan.</li></ul><p>Status hanya dinaikkan apabila buktinya ditemui.</p></div>
           </details>
         </div>
       </section>
