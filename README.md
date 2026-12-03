@@ -100,6 +100,15 @@ python tests/check_site.py
 
 Jangan sunting kandungan antara penanda `STATUS-UA:MULA` dan `STATUS-UA:TAMAT` dalam `index.html` secara manual. Mekanisme pelaporan oleh pasukan seksyen diterangkan dalam slaid 13; Penyelaras menjalankan `/kemas-kini-status-ua` dalam Claude Code. Fail `data/` dan `tools/` tidak diterbitkan ke GitHub Pages.
 
+### Status langsung daripada AuditMe
+
+Halaman depan (slaid 1) memaparkan jalur ringkas status 20 UA; jubin seksyen membuka slaid 12 dengan tapisan seksyen tersebut. Apabila laman dibuka, skrip memanggil API awam AuditMe `api/status-ua-awam.php` (status sahaja: kod UA, status, tindakan; tiada penemuan, risiko atau pautan dokumen) mengikut turutan dalam `API` di `tools/jana_status.py`:
+
+1. `https://auditme.akmalmarvis.com/api/status-ua-awam.php` (production, selepas modul Analisis UA dideploy);
+2. `https://uad.tail2fdc6c.ts.net/auditme/api/status-ua-awam.php` (AuditMe lokal melalui Tailscale Funnel, hanya apabila PC hidup).
+
+Jika kedua-duanya gagal, data statik daripada `data/status-ua.json` kekal dipaparkan. Data langsung ditanda "Langsung dari AuditMe". Pegawai menghantar output Gem V7 melalui AuditMe (menu Analisis Risiko > Analisis UA); sistem menyemak secara automatik dan menaikkan status apabila lulus.
+
 ## Kredit
 
 Sistem Dibangunkan Sepenuhnya Oleh Akmal Marvis ©2026. Reka bentuk dan aset dikekalkan daripada laman asal CustomGeminiAUD.

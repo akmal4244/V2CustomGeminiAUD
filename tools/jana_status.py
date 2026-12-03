@@ -39,11 +39,14 @@ def nil(t):
 
 
 ST = DATA["status"]
+# API status langsung (AuditMe). Laman cuba mengikut turutan; jika semua gagal, data statik di bawah kekal.
+API = ["https://auditme.akmalmarvis.com/api/status-ua-awam.php",
+       "https://uad.tail2fdc6c.ts.net/auditme/api/status-ua-awam.php"]
 kira = {k: 0 for k in ST}
-rows, cards = [], []
+rows, cards, tiles = [], [], []
 for sek in DATA["seksyen"]:
     sk = {k: 0 for k in ST}
-    chips = []
+    chips, fchips = [], []
     for u in sek["ua"]:
         st = u["status"]
         kira[st] += 1
@@ -53,9 +56,11 @@ for sek in DATA["seksyen"]:
         gem_c = a(od(K2 + "/" + u["gem"]), "Folder analisis") if u["gem"] else nil("Tiada")
         per_c = a(od(K5), "Ada") if u["perolehan"] else nil("Tiada")
         lab, cls = ST[st]["label"], ST[st]["kelas"]
-        chips.append(f'<li class="ua-chip"><span class="dot st-{cls}" aria-hidden="true"></span>{e(u["ua"])}<span class="sr-only"> – {e(lab)}</span></li>')
+        chip = f'<span class="dot st-{cls}" aria-hidden="true"></span>{e(u["ua"])}<span class="sr-only"> – {e(lab)}</span>'
+        chips.append(f'<li class="ua-chip" data-ua="{e(u["ua"])}">{chip}</li>')
+        fchips.append(f'<span class="ua-chip" data-ua="{e(u["ua"])}">{chip}</span>')
         rows.append(
-            f'<tr data-seksyen="{e(sek["kod"])}" data-status="{st}">'
+            f'<tr data-ua="{e(u["ua"])}" data-seksyen="{e(sek["kod"])}" data-status="{st}">'
             f'<td data-label="Seksyen"><span>{e(sek["kod"])}</span></td>'
             f'<th scope="row" data-label="UA"><span>{e(u["ua"])}</span></th>'
             f'<td data-label="Laporan PA 2025"><span>{e(u["pa"])}</span></td>'
@@ -66,17 +71,41 @@ for sek in DATA["seksyen"]:
             f'<td data-label="Tindakan seterusnya"><span>{e(u["tindakan"])}</span></td></tr>')
     siap = sk["S"] + sk["D"]
     jumlah = len(sek["ua"])
+    sedia = f'<span data-sek-sedia="{e(sek["kod"])}">{siap}/{jumlah} slaid sedia</span>'
     cards.append(
-        f'<li class="sek-card"><div class="sek-head"><strong>{e(sek["kod"])}</strong>'
-        f'<span>{siap}/{jumlah} slaid sedia</span></div>'
+        f'<li class="sek-card"><div class="sek-head"><strong>{e(sek["kod"])}</strong>{sedia}</div>'
         f'<p class="sek-name">{e(sek["nama"])}</p>'
         f'<ul class="ua-chips">{"".join(chips)}</ul>'
         f'<p class="sek-zon">Politeknik dan kolej komuniti: zon {e(sek["zon"])}</p></li>')
+    tiles.append(
+        f'<li><a class="fp-tile" href="#12" data-ke-seksyen="{e(sek["kod"])}" title="Butiran {e(sek["nama"])}">'
+        f'<span class="fp-tile-head"><strong>{e(sek["kod"])}</strong>{sedia}</span>'
+        f'<span class="ua-chips">{"".join(fchips)}</span></a></li>')
 
 total = sum(kira.values())
 assert total == len(rows) == 20, (total, len(rows))
-ringkas = "".join(f'<li class="st-sum st-{ST[k]["kelas"]}"><b>{kira[k]}</b><span>{e(ST[k]["label"])}</span></li>' for k in "SDAB")
+ringkas = "".join(f'<li class="st-sum st-{ST[k]["kelas"]}"><b data-n="{k}">{kira[k]}</b><span>{e(ST[k]["label"])}</span></li>' for k in "SDAB")
 bar = "".join(f'<span class="st-{ST[k]["kelas"]}" style="width:{kira[k] * 100 / total:.2f}%"></span>' for k in "SDAB" if kira[k])
+fp_nums = "".join(f'<li class="st-{ST[k]["kelas"]}"><b data-n="{k}">{kira[k]}</b><span>{e(ST[k]["label"])}</span></li>' for k in "SDAB")
+meta = json.dumps({"api": API, "status": {k: {"label": v["label"], "kelas": v["kelas"]} for k, v in ST.items()}},
+                  ensure_ascii=False).replace("</", "<\\/")
+depan = f'''<!-- STATUS-RINGKAS:MULA (dijana oleh tools/jana_status.py; jangan sunting secara manual) -->
+        <section class="fp-status panel" aria-labelledby="fp-status-title">
+          <div class="fp-head">
+            <h2 class="fp-title" id="fp-status-title">Status analisis 20 UA</h2>
+            <p class="fp-asof"><span class="fp-live" data-sumber hidden>Langsung dari AuditMe</span><span data-asof>Kedudukan pada {e(DATA["kedudukan_pada"])}</span></p>
+            <a class="fp-more" href="#12">Butiran penuh</a>
+          </div>
+          <div class="fp-body">
+            <div class="fp-kpi">
+              <ul class="fp-nums" aria-label="Ringkasan status 20 UA">{fp_nums}</ul>
+              <div class="st-bar" data-bar role="img" aria-label="Taburan status 20 UA">{bar}</div>
+            </div>
+            <ul class="fp-sek" aria-label="Status mengikut seksyen">{"".join(tiles)}</ul>
+          </div>
+          <script type="application/json" id="statusUaMeta">{meta}</script>
+        </section>
+        <!-- STATUS-RINGKAS:TAMAT -->'''
 maksud = "".join(f'<li><span class="st st-{ST[k]["kelas"]}">{e(ST[k]["label"])}</span><span>{e(ST[k]["maksud"])}</span></li>' for k in "SDAB")
 penapis = '<button class="chip-btn is-on" type="button" data-tapis="semua">Semua</button>' + "".join(
     f'<button class="chip-btn" type="button" data-tapis="{e(s["kod"])}">{e(s["kod"])}</button>' for s in DATA["seksyen"])
@@ -88,12 +117,12 @@ log = "".join(f'<li><b>{e(x["tarikh"])}</b><span>{e(x["perkara"])}</span></li>' 
 blok = f'''<!-- STATUS-UA:MULA (dijana oleh tools/jana_status.py daripada data/status-ua.json; jangan sunting secara manual) -->
       <section class="slide" data-slide="12" data-nav="Status analisis UA" data-group="Pemantauan" aria-labelledby="slide-12-title">
         <div class="content-card panel pad status-slide">
-          <p class="eyeline">Pemantauan · Kedudukan pada {e(DATA["kedudukan_pada"])}</p>
+          <p class="eyeline">Pemantauan · <span data-asof>Kedudukan pada {e(DATA["kedudukan_pada"])}</span></p>
           <h2 class="slide-title small" id="slide-12-title">Status analisis laporan audit universiti awam</h2>
           <p class="lead">20 UA diagihkan kepada lima seksyen, empat UA bagi setiap seksyen.</p>
           <div class="st-overview">
             <ul class="st-summary" aria-label="Ringkasan status 20 UA">{ringkas}</ul>
-            <div class="st-bar" role="img" aria-label="Taburan status 20 UA">{bar}</div>
+            <div class="st-bar" data-bar role="img" aria-label="Taburan status 20 UA">{bar}</div>
           </div>
           <h3 class="block-title">Ringkasan mengikut seksyen</h3>
           <ul class="sek-grid" aria-label="Ringkasan setiap seksyen">{"".join(cards)}</ul>
@@ -131,5 +160,8 @@ s = p.read_text(encoding="utf-8")
 pola = re.compile(r"<!-- STATUS-UA:MULA.*?<!-- STATUS-UA:TAMAT -->", re.S)
 assert len(pola.findall(s)) == 1, "Penanda STATUS-UA tidak ditemui tepat sekali"
 s = pola.sub(lambda m: blok, s)
+pola2 = re.compile(r"<!-- STATUS-RINGKAS:MULA.*?<!-- STATUS-RINGKAS:TAMAT -->", re.S)
+assert len(pola2.findall(s)) == 1, "Penanda STATUS-RINGKAS tidak ditemui tepat sekali"
+s = pola2.sub(lambda m: depan, s)
 p.write_text(s, encoding="utf-8", newline="\n")
 print("OK:", {ST[k]["label"]: v for k, v in kira.items()}, "| kedudukan:", DATA["kedudukan_pada"])
