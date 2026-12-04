@@ -16,9 +16,10 @@ SP = "https://mohegovmy-my.sharepoint.com"
 A = "/personal/nurakmal_mohe_gov_my/Documents"
 N = "/personal/natrah_ismail_mohe_gov_my/Documents/PENYELARAS & PENTADBIRAN"
 UA = A + "/3. Akmal Analisis UA"
-K1, K2, K3, K4, K5 = (UA + "/1. Rujukan dan Panduan", UA + "/2. Analisis Custom Gemini (Akmal)",
-                      UA + "/3. Analisis Pasukan Seksyen", UA + "/4. Slaid Pembentangan JKA",
-                      UA + "/5. Analisis Perolehan UA")
+# Setiap UA mempunyai folder "<UA> - <SEKSYEN>" (cth. "UNIMAP - SP") dalam kategori 2, 3, 4 dan 6.
+K1, KS, K2, K3, K4, K5 = (UA + "/1. Rujukan dan Panduan", UA + "/2. Laporan Audit Dalam UA (Sumber)",
+                          UA + "/3. Analisis Custom Gemini (Akmal)", UA + "/4. Analisis Pasukan Seksyen",
+                          UA + "/5. Slaid Pembentangan JKA", UA + "/6. Analisis Perolehan UA")
 LIVE = N + "/14. UNIVERSITI AWAM/LAPORAN UA"
 HZ = A + "/5. Akmal Dokumen Kerja/13. Pemantauan Kerja Encik Hazree"
 e = html.escape
@@ -52,9 +53,11 @@ for sek in DATA["seksyen"]:
         kira[st] += 1
         sk[st] += 1
         pas = u["pasukan"]
+        fua = f'{u["ua"]} - {sek["kod"]}'
+        pa_c = e(u["pa"]) + (" · " + a(od(KS + "/" + fua), "Laporan sumber") if u.get("sumber") else "")
         pas_c = (a(od(K3 + "/" + pas[0]), "Salinan") + " · " + a(od(LIVE + "/" + pas[1]), "Fail asal")) if pas else nil("Belum dikemukakan")
         gem_c = a(od(K2 + "/" + u["gem"]), "Folder analisis") if u["gem"] else nil("Tiada")
-        per_c = a(od(K5), "Ada") if u["perolehan"] else nil("Tiada")
+        per_c = a(od(K5 + "/" + fua), "Ada") if u["perolehan"] else nil("Tiada")
         lab, cls = ST[st]["label"], ST[st]["kelas"]
         chip = f'<span class="dot st-{cls}" aria-hidden="true"></span>{e(u["ua"])}<span class="sr-only"> – {e(lab)}</span>'
         chips.append(f'<li class="ua-chip" data-ua="{e(u["ua"])}">{chip}</li>')
@@ -63,7 +66,7 @@ for sek in DATA["seksyen"]:
             f'<tr data-ua="{e(u["ua"])}" data-seksyen="{e(sek["kod"])}" data-status="{st}">'
             f'<td data-label="Seksyen"><span>{e(sek["kod"])}</span></td>'
             f'<th scope="row" data-label="UA"><span>{e(u["ua"])}</span></th>'
-            f'<td data-label="Laporan PA 2025"><span>{e(u["pa"])}</span></td>'
+            f'<td data-label="Laporan PA 2025"><span>{pa_c}</span></td>'
             f'<td data-label="Slaid analisis pasukan"><span>{pas_c}</span></td>'
             f'<td data-label="Analisis AI (Akmal)"><span>{gem_c}</span></td>'
             f'<td data-label="Analisis perolehan"><span>{per_c}</span></td>'
@@ -109,8 +112,9 @@ depan = f'''<!-- STATUS-RINGKAS:MULA (dijana oleh tools/jana_status.py; jangan s
 maksud = "".join(f'<li><span class="st st-{ST[k]["kelas"]}">{e(ST[k]["label"])}</span><span>{e(ST[k]["maksud"])}</span></li>' for k in "SDAB")
 penapis = '<button class="chip-btn is-on" type="button" data-tapis="semua">Semua</button>' + "".join(
     f'<button class="chip-btn" type="button" data-tapis="{e(s["kod"])}">{e(s["kod"])}</button>' for s in DATA["seksyen"])
-folders = [(K1, "1. Rujukan dan Panduan"), (K2, "2. Analisis AI (Akmal)"), (K3, "3. Analisis Pasukan Seksyen"),
-           (K4, "4. Slaid Pembentangan JKA"), (K5, "5. Analisis Perolehan UA"), (HZ, "Hasil kerja En. Hazree")]
+folders = [(K1, "1. Rujukan dan Panduan"), (KS, "2. Laporan Audit Dalam UA"), (K2, "3. Analisis AI (Akmal)"),
+           (K3, "4. Analisis Pasukan Seksyen"), (K4, "5. Slaid Pembentangan JKA"), (K5, "6. Analisis Perolehan UA"),
+           (HZ, "Hasil kerja En. Hazree")]
 fl = "".join(f'<a class="btn" href="{e(od(u))}" target="_blank" rel="noopener">{e(t)}</a>' for u, t in folders)
 log = "".join(f'<li><b>{e(x["tarikh"])}</b><span>{e(x["perkara"])}</span></li>' for x in DATA["log"])
 
