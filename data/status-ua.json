@@ -13,19 +13,19 @@
       {"ua": "UM", "pa": "Diterima (pautan muat naik)", "pasukan": null, "gem": null, "sumber": false, "perolehan": false, "status": "B", "tindakan": "Mulakan analisis Gem V7"},
       {"ua": "USM", "pa": "Diterima", "pasukan": null, "gem": "USM - SAK 1", "sumber": true, "perolehan": true, "status": "A", "tindakan": "Sediakan slaid analisis pasukan"},
       {"ua": "UMPSA", "pa": "Diterima", "pasukan": null, "gem": "UMPSA - SAK 1", "sumber": true, "perolehan": true, "status": "A", "tindakan": "Sediakan slaid analisis pasukan"},
-      {"ua": "UMT", "pa": "Diterima", "pasukan": ["UMT - SAK 1", "UMT"], "gem": "UMT - SAK 1", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Muktamadkan untuk JKA"}
+      {"ua": "UMT", "pa": "Diterima", "pasukan": ["UMT - SAK 1", "UMT"], "gem": "UMT - SAK 1", "slaid": "Templat Ringkasan Analisis PA UA_UMT.pptx", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Muktamadkan untuk JKA"}
     ]},
     {"kod": "SAK 2", "nama": "Seksyen Audit Kewangan 2", "zon": "Sabah", "ua": [
       {"ua": "UKM", "pa": "Diterima (Laporan Kemajuan)", "pasukan": null, "gem": null, "sumber": false, "perolehan": false, "status": "B", "tindakan": "Mulakan analisis Gem V7"},
       {"ua": "UUM", "pa": "Diterima (Laporan Kemajuan)", "pasukan": null, "gem": null, "sumber": false, "perolehan": false, "status": "B", "tindakan": "Mulakan analisis Gem V7"},
       {"ua": "UTHM", "pa": "Diterima", "pasukan": null, "gem": null, "sumber": true, "perolehan": false, "status": "B", "tindakan": "Mulakan analisis Gem V7"},
-      {"ua": "UMK", "pa": "Diterima", "pasukan": ["UMK - SAK 2", "UMK"], "gem": "UMK - SAK 2", "sumber": true, "perolehan": true, "status": "S", "tindakan": "Sedia dibentangkan"}
+      {"ua": "UMK", "pa": "Diterima", "pasukan": ["UMK - SAK 2", "UMK"], "gem": "UMK - SAK 2", "slaid": "Templat Ringkasan Analisis PA UMK.pptx", "sumber": true, "perolehan": true, "status": "S", "tindakan": "Sedia dibentangkan"}
     ]},
     {"kod": "SAP 1", "nama": "Seksyen Audit Prestasi 1", "zon": "Sarawak", "ua": [
-      {"ua": "UTM", "pa": "Diterima", "pasukan": ["UTM - SAP 1", "UTM"], "gem": "UTM - SAP 1", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Muktamadkan untuk JKA"},
+      {"ua": "UTM", "pa": "Diterima", "pasukan": ["UTM - SAP 1", "UTM"], "gem": "UTM - SAP 1", "slaid": "RINGKASAN LAPORAN PENGAUDITAN PEJABAT AUDIT DALAM UTM - Latest.pptx", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Muktamadkan untuk JKA"},
       {"ua": "UIA", "pa": "Diterima (16 Jun 2026)", "pasukan": null, "gem": null, "sumber": true, "perolehan": true, "status": "A", "tindakan": "Sediakan analisis penuh dan slaid"},
       {"ua": "UMS", "pa": "Belum dikesan", "pasukan": null, "gem": null, "sumber": false, "perolehan": false, "status": "B", "tindakan": "Dapatkan laporan PA daripada UMS"},
-      {"ua": "UTeM", "pa": "Diterima", "pasukan": ["UTeM - SAP 1", "UTeM"], "gem": "UTeM - SAP 1", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Muktamadkan untuk JKA"}
+      {"ua": "UTeM", "pa": "Diterima", "pasukan": ["UTeM - SAP 1", "UTeM"], "gem": "UTeM - SAP 1", "slaid": "RINGKASAN LAPORAN PENGAUDITAN PEJABAT AUDIT DALAM UTeM.pptx", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Muktamadkan untuk JKA"}
     ]},
     {"kod": "SAP 2", "nama": "Seksyen Audit Prestasi 2", "zon": "Timur", "ua": [
       {"ua": "UPM", "pa": "Diterima (pautan muat naik)", "pasukan": null, "gem": "UPM - SAP 2", "sumber": true, "perolehan": false, "status": "A", "tindakan": "Kemas kini analisis bagi tahun 2025"},
@@ -34,10 +34,10 @@
       {"ua": "UNISZA", "pa": "Diterima", "pasukan": null, "gem": null, "sumber": true, "perolehan": true, "status": "A", "tindakan": "Sediakan analisis penuh dan slaid"}
     ]},
     {"kod": "SP", "nama": "Seksyen Penyelarasan", "zon": "Tengah dan Selatan", "ua": [
-      {"ua": "UiTM", "pa": "Diterima", "pasukan": ["UiTM - SP", "UiTM V7"], "gem": "UiTM - SP", "sumber": true, "perolehan": false, "status": "D", "tindakan": "Muktamadkan untuk JKA"},
-      {"ua": "UNIMAS", "pa": "Diterima", "pasukan": ["UNIMAS - SP", "UNIMAS"], "gem": "UNIMAS - SP", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"},
-      {"ua": "UNIMAP", "pa": "Diterima", "pasukan": ["UNIMAP - SP", "UniMAP"], "gem": "UNIMAP - SP", "sumber": true, "perolehan": true, "status": "S", "tindakan": "Sedia dibentangkan"},
-      {"ua": "UPNM", "pa": "Diterima", "pasukan": ["UPNM - SP", "UPNM"], "gem": "UPNM - SP", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"}
+      {"ua": "UiTM", "pa": "Diterima", "pasukan": ["UiTM - SP", "UiTM V7"], "gem": "UiTM - SP", "slaid": "Semakan Gem V7 (Dis 2026)/UiTM - Ringkasan Analisis PA V7.pptx", "sumber": true, "perolehan": false, "status": "D", "tindakan": "Muktamadkan untuk JKA"},
+      {"ua": "UNIMAS", "pa": "Diterima", "pasukan": ["UNIMAS - SP", "UNIMAS"], "gem": "UNIMAS - SP", "slaid": "Semakan Gem V7 (Dis 2026)/UNIMAS - Ringkasan Analisis PA V7.pptx", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"},
+      {"ua": "UNIMAP", "pa": "Diterima", "pasukan": ["UNIMAP - SP", "UniMAP"], "gem": "UNIMAP - SP", "slaid": "Semakan Gem V7 (Dis 2026)/UNIMAP - Ringkasan Analisis PA V7.pptx", "sumber": true, "perolehan": true, "status": "S", "tindakan": "Sedia dibentangkan"},
+      {"ua": "UPNM", "pa": "Diterima", "pasukan": ["UPNM - SP", "UPNM"], "gem": "UPNM - SP", "slaid": "Semakan Gem V7 (Dis 2026)/UPNM - Ringkasan Analisis PA V7.pptx", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"}
     ]}
   ],
   "log": [

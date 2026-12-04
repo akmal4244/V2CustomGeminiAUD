@@ -31,6 +31,12 @@ def od(path):
     return SP + site + "/_layouts/15/onedrive.aspx?id=" + quote(path, safe="/")
 
 
+def lihat(path):
+    """Buka fail Office dalam pemapar web OneDrive (PowerPoint Online); perlu log masuk."""
+    site = "/".join(path.split("/")[:3])
+    return SP + site + "/_layouts/15/Doc.aspx?sourcedoc=" + quote(path, safe="") + "&action=view"
+
+
 def a(url, t):
     return f'<a href="{e(url)}" target="_blank" rel="noopener">{e(t)}</a>'
 
@@ -55,7 +61,11 @@ for sek in DATA["seksyen"]:
         pas = u["pasukan"]
         fua = f'{u["ua"]} - {sek["kod"]}'
         pa_c = e(u["pa"]) + (" · " + a(od(KS + "/" + fua), "Laporan sumber") if u.get("sumber") else "")
-        pas_c = (a(od(K3 + "/" + pas[0]), "Salinan") + " · " + a(od(LIVE + "/" + pas[1]), "Fail asal")) if pas else nil("Belum dikemukakan")
+        # Slaid dibuka terus dalam PowerPoint Online (perlu log masuk MOHE; bukan pautan kongsi ?e=).
+        if pas and u.get("slaid"):
+            pas_c = a(lihat(K3 + "/" + pas[0] + "/" + u["slaid"]), "Lihat slaid") + " · " + a(od(K3 + "/" + pas[0]), "Folder")
+        else:
+            pas_c = (a(od(K3 + "/" + pas[0]), "Folder") + " · " + a(od(LIVE + "/" + pas[1]), "Fail asal")) if pas else nil("Belum dikemukakan")
         gem_c = a(od(K2 + "/" + u["gem"]), "Folder analisis") if u["gem"] else nil("Tiada")
         per_c = a(od(K5 + "/" + fua), "Ada") if u["perolehan"] else nil("Tiada")
         lab, cls = ST[st]["label"], ST[st]["kelas"]
