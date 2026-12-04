@@ -34,7 +34,7 @@
       {"ua": "UNISZA", "pa": "Diterima", "pasukan": null, "gem": null, "sumber": true, "perolehan": true, "status": "A", "tindakan": "Sediakan analisis penuh dan slaid"}
     ]},
     {"kod": "SP", "nama": "Seksyen Penyelarasan", "zon": "Tengah dan Selatan", "ua": [
-      {"ua": "UiTM", "pa": "Diterima", "pasukan": ["UiTM - SP", "UiTM V7"], "gem": "UiTM - SP", "sumber": true, "perolehan": false, "status": "A", "tindakan": "Sahkan dek V7 (Dis 2026) dan maklumkan untuk JKA"},
+      {"ua": "UiTM", "pa": "Diterima", "pasukan": ["UiTM - SP", "UiTM V7"], "gem": "UiTM - SP", "sumber": true, "perolehan": false, "status": "D", "tindakan": "Muktamadkan untuk JKA"},
       {"ua": "UNIMAS", "pa": "Diterima", "pasukan": ["UNIMAS - SP", "UNIMAS"], "gem": "UNIMAS - SP", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"},
       {"ua": "UNIMAP", "pa": "Diterima", "pasukan": ["UNIMAP - SP", "UniMAP"], "gem": "UNIMAP - SP", "sumber": true, "perolehan": true, "status": "S", "tindakan": "Sedia dibentangkan"},
       {"ua": "UPNM", "pa": "Diterima", "pasukan": ["UPNM - SP", "UPNM"], "gem": "UPNM - SP", "sumber": true, "perolehan": true, "status": "D", "tindakan": "Sahkan dek V7 (Dis 2026) sebelum JKA"}
@@ -43,6 +43,7 @@
   "log": [
     {"tarikh": "3 Disember 2026", "perkara": "Laman status diwujudkan. Kedudukan awal: 2 Selesai, 5 Slaid dikemukakan, 8 Draf analisis, 5 Belum bermula."},
     {"tarikh": "4 Disember 2026", "perkara": "SP: analisis UiTM, UNIMAS, UNIMAP dan UPNM disemak semula ikut laporan sumber dan Gem V7 (241, 104, 125 dan 44 penemuan). Dek V7 dan rumusan Canva disimpan dalam subfolder Semakan Gem V7 (Dis 2026) bagi setiap UA. Status kekal sehingga dek disahkan dan dimaklumkan."},
-    {"tarikh": "4 Disember 2026", "perkara": "Folder OneDrive \"3. Akmal Analisis UA\" disusun semula kepada enam kategori dan folder setiap UA dinamakan \"UA - SEKSYEN\" (cth. UNIMAP - SP). Kategori baharu 2. Laporan Audit Dalam UA (Sumber) memuatkan laporan asal 16 UA; UM, UKM, UUM dan UMS belum ada laporan sumber."}
+    {"tarikh": "4 Disember 2026", "perkara": "Folder OneDrive \"3. Akmal Analisis UA\" disusun semula kepada enam kategori dan folder setiap UA dinamakan \"UA - SEKSYEN\" (cth. UNIMAP - SP). Kategori baharu 2. Laporan Audit Dalam UA (Sumber) memuatkan laporan asal 16 UA; UM, UKM, UUM dan UMS belum ada laporan sumber."},
+    {"tarikh": "4 Disember 2026", "perkara": "SP: output Gem V7 dan dek V7 UiTM, UNIMAS, UNIMAP dan UPNM dihantar ke AuditMe (Analisis UA) dan lulus semakan automatik; penemuan dimasukkan terus ke Pengurusan Analisis (241, 104, 125 dan 44). UiTM naik ke Slaid dikemukakan. Laman ini membaca status langsung daripada AuditMe."}
   ]
 }
