@@ -1,0 +1,58 @@
+UJIAN SINTETIK — DOKUMEN REKAAN UNTUK LATIHAN SAHAJA. BUKAN LAPORAN AUDIT SEBENAR.
+
+[Muka surat 1]
+LAPORAN PENGAUDITAN UNIT AUDIT DALAM
+UNIVERSITI CONTOH MALAYSIA (UCM)
+TAHUN 2026
+Dikeluarkan oleh: Pejabat Audit Dalam UCM
+
+[Muka surat 2]
+LAPORAN 1: PENGAUDITAN PENGURUSAN KENDERAAN JABATAN
+PTj: Jabatan Pembangunan dan Pengurusan Aset (JPPA)
+Tempoh audit: Januari 2024 hingga Jun 2025
+Penarafan keseluruhan: Memuaskan (68%)
+
+[Muka surat 3]
+Para 4.1 Buku Log Kenderaan Tidak Diselenggara
+Semakan terhadap 25 buah kenderaan mendapati 11 buah kenderaan tidak mempunyai Buku Log yang lengkap bagi tempoh Januari hingga Disember 2024.
+Pendapat Audit: Pemandu dan penyelia tidak mematuhi Pekeliling Perbendaharaan yang mewajibkan Buku Log dikemas kini bagi setiap perjalanan.
+Syor Audit: Pegawai yang bertanggungjawab hendaklah diberi peringatan dan memastikan Buku Log dikemas kini.
+
+Para 4.2 Tuntutan Elaun Lebih Masa Pemandu Melebihi Had
+Lima (5) orang pemandu menuntut elaun lebih masa melebihi had 1/3 gaji bulanan bagi 14 bulan, berjumlah RM48,200 tanpa kelulusan pengecualian.
+Pendapat Audit: Tiada prosedur semakan had tuntutan ditetapkan oleh JPPA.
+Syor Audit: JPPA hendaklah mewujudkan prosedur semakan had tuntutan lebih masa.
+
+[Muka surat 4]
+Para 4.3 Kenderaan Baharu Tidak Digunakan
+Dua (2) buah van bernilai RM310,000 yang dibeli pada Mac 2024 tidak digunakan sejak diterima sehingga tarikh audit kerana tiada pemandu dilantik.
+Pendapat Audit: Perolehan dibuat tanpa perancangan penggunaan.
+Syor Audit: JPPA hendaklah merancang penggunaan aset sebelum perolehan.
+
+Para 4.4 Kelulusan Pesanan Belian Tanpa Perwakilan Kuasa
+Timbalan Pengarah JPPA meluluskan 13 Pesanan Belian (PO) berjumlah RM96,500 tanpa surat perwakilan kuasa bertulis daripada Pengarah.
+Pendapat Audit: Kelulusan dibuat oleh pegawai yang tidak diberi kuasa.
+Syor Audit: Perwakilan kuasa hendaklah dikeluarkan secara bertulis sebelum kelulusan dibuat.
+
+[Muka surat 6]
+LAPORAN 2: PENGAUDITAN PENGURUSAN HASIL PUSAT SUKAN
+PTj: Pusat Sukan Universiti (PSU)
+Tempoh audit: Januari 2024 hingga Disember 2024
+Penarafan keseluruhan: Tidak dinyatakan
+
+[Muka surat 7]
+Para 5.1 Perbezaan Kutipan Sewaan Dewan
+Rekod tempahan dewan menunjukkan 42 tempahan berbayar berjumlah RM63,000, tetapi rekod kutipan di Pejabat Bendahari hanya mencatatkan RM41,500. Perbezaan RM21,500 tidak dapat dijelaskan dengan dokumen.
+Pendapat Audit: Terdapat risiko kutipan tidak direkodkan.
+Syor Audit: Siasatan lanjut hendaklah dibuat dan rekod kutipan diselaraskan.
+
+Para 5.2 Buku Log Kenderaan PSU Tidak Lengkap
+Tiga (3) buah bas PSU tidak mempunyai Buku Log yang dikemas kini bagi tempoh Jun hingga Disember 2024.
+Pendapat Audit: Pemandu tidak mematuhi peraturan Buku Log yang telah ditetapkan.
+Syor Audit: Pegawai bertanggungjawab hendaklah diberi peringatan.
+
+[Muka surat 8]
+Para 5.3 Sistem Tempahan Tidak Berintegrasi
+Sistem tempahan dalam talian PSU tidak berintegrasi dengan sistem kewangan menyebabkan data bayaran dimasukkan secara manual.
+Pendapat Audit: Kelemahan sistem menyebabkan risiko ralat data.
+Syor Audit: PSU hendaklah menaik taraf sistem tempahan supaya berintegrasi dengan sistem kewangan.

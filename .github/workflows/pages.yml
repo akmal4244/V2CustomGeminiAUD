@@ -1,4 +1,4 @@
-name: Deploy Gem V7 training site to Pages
+name: Deploy Skill V8 training site to Pages
 
 on:
   push:
@@ -35,7 +35,7 @@ jobs:
           mkdir -p _site/assets _site/downloads
           cp index.html .nojekyll _site/
           cp assets/jata-negara.svg assets/mohamad-nurakmal.png assets/slide-gems-qr.png _site/assets/
-          for file in Markah_Risiko_4x4.pdf Panduan_7_Kategori_Isu_Audit_V6.txt Panduan_Format_Analisis_Audit_V6_Kod_Tajuk.txt Instruction_Gem_Penganalisis_Audit_V6_Kod_Tajuk.txt Prompt_Kali_Pertama_Analisis_V6_Kod_Tajuk.txt Contoh_Latihan_Sintetik_V6.md Templat_Fokus_Pengurusan_V6.md Tambahan_Logik_V6.1.txt manifest-v6.json Arahan_Gem_V7.txt Prompt_Penuh_V7.txt; do
+          for file in Markah_Risiko_4x4.pdf Arahan_Skill_V8.txt Panduan_Analisis_UA_V8.md Contoh_Laporan_Sintetik_V8.txt; do
             cp "downloads/$file" _site/downloads/
           done
 
